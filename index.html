@@ -17600,7 +17600,7 @@ function reset(){ running=false; clearInterval(timer); total=Math.max(1,ST.dur[S
 function skip(){
   running=false; clearInterval(timer);
   if(ST.mode==='focus') setMode(ST.session>=4 ? 'long' : 'short');
-  else { ST.session = ST.session>=4 ? 1 : ST.session+1; save(); setMode('focus'); renderInsights(); }
+  else { setMode('focus'); renderInsights(); }
 }
 function complete(){
   running=false; clearInterval(timer); rem=0;
@@ -17900,7 +17900,7 @@ document.addEventListener('click', e=>{
     if(ST.activeId===dl.dataset.del) ST.activeId=ST.tasks[0]?.id||'';
     save(); renderTasks(); renderInsights(); return;
   }
-  const ti = e.target.closest('[data-tid]'); if(ti){ ST.activeId=ti.dataset.tid; save(); renderTasks(); return; }
+  const ti = e.target.closest('[data-tid]'); if(ti && !e.target.closest('[data-edit],[data-edsave],[data-edcancel],.tk-edit-box')){ ST.activeId=ti.dataset.tid; save(); renderTasks(); return; }
 
   if(e.target.closest('#btnPlay') || e.target.closest('#zenPlayToggle')) toggle();
   else if(e.target.closest('#btnReset')) reset();
@@ -20377,6 +20377,12 @@ function playFlipTick(force){
   // One-Click Backup Export / Import JSON
   function doExportBackup(){
     try{
+      // Every Cadence key (saved mixes, cp16 suite, widget positions...) so a restore loses nothing
+      const allKeys = {};
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(k && (k.startsWith('cadence') || k.startsWith('cp1') || k.startsWith('cp_'))) allKeys[k] = localStorage.getItem(k) || '';
+      }
       const payload = {
         app: 'Cadence Pro Studio',
         version: 'v5',
@@ -20396,7 +20402,8 @@ function playFlipTick(force){
           cadence_playlists: localStorage.getItem('cadence_playlists') || '[]',
           cadence_scratchpad_v1: localStorage.getItem('cadence_scratchpad_v1') || '',
           cadence_reflections_v1: localStorage.getItem('cadence_reflections_v1') || '[]'
-        }
+        },
+        keys: allKeys
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -20421,12 +20428,28 @@ function playFlipTick(force){
     reader.onload = () => {
       try{
         const rawTxt = String(reader.result || '{}');
-        const data = (window.__cpSec && window.__cpSec.safeJsonParse) ? window.__cpSec.safeJsonParse(rawTxt, {}) : JSON.parse(rawTxt);
-        if(data && data.state && typeof data.state === 'object' && !Array.isArray(data.state)){
-          const cleanState = (window.__cpSec && window.__cpSec.sanitizeObject) ? window.__cpSec.sanitizeObject(data.state) : data.state;
-          localStorage.setItem('cadence-pro-studio-v2', JSON.stringify(cleanState));
+        const data = (window.__cpSec && window.__cpSec.safeJsonParse) ? window.__cpSec.safeJsonParse(rawTxt, null) : JSON.parse(rawTxt);
+        const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+        // Accept Export Backup ({state, prefs, keys}) and Insights ".json" download ({keys}); anything else is rejected
+        if(!isObj(data) || !(isObj(data.state) || isObj(data.keys) || isObj(data.prefs))) throw new Error('not a Cadence backup');
+        // Main state comes from data.state, or from the same key inside keys[] (Insights format). It is sanitized and written once, never raw
+        const STATE_KEY = 'cadence-pro-studio-v2';
+        let stateSrc = isObj(data.state) ? data.state : null;
+        if(!stateSrc && isObj(data.keys) && typeof data.keys[STATE_KEY] === 'string'){
+          const parsedState = (window.__cpSec && window.__cpSec.safeJsonParse) ? window.__cpSec.safeJsonParse(data.keys[STATE_KEY], null) : JSON.parse(data.keys[STATE_KEY]);
+          if(isObj(parsedState)) stateSrc = parsedState;
         }
-        if(data.prefs && typeof data.prefs === 'object' && !Array.isArray(data.prefs)){
+        if(stateSrc){
+          const cleanState = (window.__cpSec && window.__cpSec.sanitizeObject) ? window.__cpSec.sanitizeObject(stateSrc) : stateSrc;
+          localStorage.setItem(STATE_KEY, JSON.stringify(cleanState));
+        }
+        if(isObj(data.keys)){
+          const _keyOk = k => typeof k === 'string' && k !== STATE_KEY && !['__proto__','constructor','prototype'].includes(k) && /^(cadence|cp1|cp_)/i.test(k);
+          Object.entries(data.keys).forEach(([k, v]) => {
+            if(_keyOk(k) && typeof v === 'string' && v.length < 200000) localStorage.setItem(k, v);
+          });
+        }
+        if(isObj(data.prefs)){
           const _allowedKey = k => typeof k === 'string' && !['__proto__','constructor','prototype'].includes(k) && /^(cadence|cp_|cw_|cb_|cr_|theme|layout|bg|music|font|sound)/i.test(k);
           Object.entries(data.prefs).forEach(([k, v]) => {
             if(_allowedKey(k) && v !== undefined && v !== null){
@@ -20476,6 +20499,14 @@ function playFlipTick(force){
   // --- Feature 2A: Flowmodoro (Count-Up Flow Mode) ---
   let flowActive = false;
   let flowRunning = false;
+  // Flow runs on its own clock, so the shared play button must show Pause/Start for flowRunning
+  function syncFlowPlayBtn(){
+    const b = document.getElementById('btnPlay');
+    if(!b) return;
+    b.innerHTML = flowRunning ? PAUSE_SVG : PLAY_SVG;
+    b.dataset.state = flowRunning ? 'run' : 'pause';
+    b.setAttribute('aria-label', flowRunning ? 'Pause timer' : 'Start timer');
+  }
   let flowElapsed = 0; // seconds
   let flowTimer = null;
   let suggestedBreakMin = 5;
@@ -20667,6 +20698,7 @@ function playFlipTick(force){
     if(flowActive && (e.target.closest('#btnPlay') || e.target.closest('#zenPlayToggle'))){
       e.stopImmediatePropagation();
       flowRunning = !flowRunning;
+      syncFlowPlayBtn();
       document.documentElement.setAttribute('data-running', flowRunning ? '1' : '0');
       if(flowRunning){
         flowTimer = setInterval(() => {
@@ -20686,6 +20718,8 @@ function playFlipTick(force){
     if(flowActive && e.target.closest('#btnReset')){
       e.stopImmediatePropagation();
       flowRunning = false;
+      syncFlowPlayBtn();
+      document.documentElement.setAttribute('data-running', '0');
       flowElapsed = 0;
       if(flowTimer){ clearInterval(flowTimer); flowTimer = null; }
       renderFlowDisplay();
@@ -21853,6 +21887,7 @@ function playFlipTick(force){
       show(panes.tasks);
       show(panes.memoji);
     }
+    window.__cpSyncStudioTitle?.();
   }
 
   function mount(){
@@ -21895,6 +21930,16 @@ function playFlipTick(force){
   }
 
   window.__activateStudioSixTab = activateSixTab;
+
+  // Direct openModal() calls (task chip, avatar, palette) must also switch the sub-tab,
+  // otherwise the Clock Faces pane stays visible and the requested pane stays hidden.
+  const __baseOpenModal = window.openModal;
+  window.openModal = function(tab){
+    __baseOpenModal.apply(this, arguments);
+    if(tab === 'studio'){ activateSixTab(['faces','tasks','insights'].includes(currentTab) ? 'layouts' : currentTab); return; }
+    const sub = { faces:'faces', insights:'insights', tasks:'tasks', memoji:'tasks', timer:'music', motion:'motion' }[tab];
+    if(sub) activateSixTab(sub);
+  };
 
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', mount);
@@ -25678,6 +25723,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center">
           <input type="file" id="cp11CustomAudioInp" accept="audio/*" style="display:none">
           <button type="button" class="cp10-btn ghost" id="cp11UploadAudioBtn">Upload .mp3/.wav</button>
+          <input type="text" id="cp11MixName" maxlength="32" placeholder="Mix name" aria-label="Mix name" style="font-size:11px;padding:5px 9px;width:120px;min-width:0;border-radius:999px;border:1px solid var(--line);background:var(--glass-soft);color:var(--ink)">
           <button type="button" class="cp10-btn" id="cp11SaveMixBtn">+ Save Mix</button>
           <button type="button" class="cp10-btn ghost" id="cp11MuteMixerBtn">Mute Mixer</button>
           <button type="button" class="cp10-btn ghost" id="cp11PreviewBreakBtn">Preview Break Card</button>
@@ -26010,19 +26056,20 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
     box.innerHTML = mixes.map((m, i) => `<button type="button" class="cp11-prof-pill" data-cp11-smix="${i}" style="font-size:10px;padding:3px 9px">★ ${esc(m.name)}</button>`).join('');
   }
   document.getElementById('cp11SaveMixBtn')?.addEventListener('click', () => {
-    const name = prompt('Mix preset name:', 'My Focus Mix');
-    if(!name || !name.trim()) return;
+    const nameInp = document.getElementById('cp11MixName');
     let mixes = [];
     try { mixes = JSON.parse(localStorage.getItem(MIX_SAVE_KEY) || '[]'); } catch(_){}
+    const name = (nameInp?.value || '').trim() || `Mix ${mixes.length + 1}`;
     mixes.push({
-      name: name.trim(),
+      name,
       r: Number(document.getElementById('cp11FadRain')?.value || 0),
       b: Number(document.getElementById('cp11FadBrown')?.value || 0),
       g: Number(document.getElementById('cp11Fad40')?.value || 0)
     });
     localStorage.setItem(MIX_SAVE_KEY, JSON.stringify(mixes.slice(-8)));
+    if(nameInp) nameInp.value = '';
     renderSavedMixes();
-    toast(`Saved mix: ${name.trim()}`);
+    toast(`Saved mix: ${name}`);
   });
   document.getElementById('cp11SavedMixes')?.addEventListener('click', e => {
     const i = e.target?.dataset?.cp11Smix;
@@ -26402,7 +26449,9 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
       </div>
     `;
     const anchor = modal.querySelector('.cp10-sec-lbl');
-    if(anchor) modal.insertBefore(sec, anchor);
+    // the first label may sit inside a wrapper (e.g. #cp11SuiteSections); insert before that direct child instead
+    const ref = anchor ? [...modal.children].find(c => c.contains(anchor)) : null;
+    if(ref) modal.insertBefore(sec, ref);
     else modal.appendChild(sec);
 
     sec.addEventListener('click', e => {
@@ -30287,6 +30336,7 @@ html.is-mac-minimized #cpMacDockPill {
     const lbl = document.getElementById('cpActiveSectionName');
     if(lbl && act) lbl.textContent = act.getAttribute('data-label') || act.textContent.trim();
   }
+  window.__cpSyncStudioTitle = syncActiveTitle;
 
   function enhanceSidebarIcons(){
     document.querySelectorAll('#studioSixTabsBar .s6t-btn').forEach(btn => {
