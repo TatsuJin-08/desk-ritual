@@ -15231,6 +15231,9 @@ html[data-running="0"][data-idle-rest="1"] #faceMount *{animation-play-state:pau
 button,a,[role="button"],.lay-fpill,.lp-item{transition-duration:.09s!important;cursor:pointer}
 button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
 </style>
+<script>/* early wallpaper: paint the saved photo before the rest of the page loads */
+(function(){try{var r=localStorage.getItem('cp16_suite_v1');if(!r)return;var st=JSON.parse(r);var arr=st&&st.slides||[];if(!arr.length)return;var u=arr[(st.slideIdx|0)%arr.length]||arr[0];if(!u)return;var c=document.documentElement;c.style.setProperty('--cp-early-wall','url("'+u+'")');c.classList.add('cp-early');}catch(e){}})();</script>
+<style id="cpEarlyCss">html.cp-early body{background-image:var(--cp-early-wall)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#05070c!important}</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;"></canvas>
@@ -18086,7 +18089,8 @@ function playFlipTick(force){
 
 // === Dedicated Clock Face Gallery (45 Designs) ===
 (function initFaceGallery(){
-  const FACES = window.__ALL_FACES = [
+  const KEEP_FACES = ['minimal', 'zen', 'timetype', 'dual_weight_swiss', 'kyoto_ma_vertical', 'muji_lcd', 'eink_kindle_paper', 'retroglass', 'shibui', 'solari', 'aura', 'nelson', 'sunburst', 'karesansui', 'enso_ink_ring', 'sumi_nagashi_drop', 'shoji_paper_grid', 'nixie_desk'];
+  const FACES = window.__ALL_FACES = (() => [
     {id:'retroglass',name:'Retro Glass Flap',meta:'Transparent Amber · Braun',cat:'award',badge:'NEW',sw:'background:linear-gradient(135deg,rgba(28,25,20,.92),rgba(12,11,9,.96));color:#ffe0b5;border-color:rgba(255,173,90,.45)',txt:'25:00'},
     {id:'shibui',name:'Shibui Ma',meta:'Wabi-Sabi · Minimal Type',cat:'award',badge:'NEW',sw:'background:linear-gradient(135deg,#FBF9F5,#F2EFE9);color:#26455D;border-color:rgba(31,30,28,.16)',txt:'25:00'},
     // Award Icons (new + classic)
@@ -18194,7 +18198,7 @@ function playFlipTick(force){
     {id:'eink_kindle_paper',name:'E-Ink Kindle Paper',meta:'Matte Newsreader · Zero Glow',cat:'minimal',badge:'NEW',sw:'background:#FBF9F5;color:#1F1E1C;font-family:Georgia,serif',txt:'25:00'},
     {id:'nixie_filament_min',name:'Nixie Filament Min',meta:'Kinpaku Glass Tube',cat:'retro',badge:'NEW',sw:'background:#1A1918;color:#C89D54',txt:'25:00'},
     {id:'casio_f91w_washi',name:'Casio F-91W Washi',meta:'Calm Grey-Green LCD',cat:'retro',badge:'NEW',sw:'background:#C9D0C1;color:#1D261B',txt:'25:00'}
-  ];
+  ])().filter(f => KEEP_FACES.includes(f.id));
 
   let curCat = 'all';
   const grid = document.getElementById('faceGrid');
@@ -27764,7 +27768,8 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
     let __ovKey = '';
     setInterval(() => {
       if(document.hidden || cur === 'none') return;
-      const k = (document.getElementById('faceMount')?.textContent || '').replace(/\s+/g,'');
+      // gate on the timer's own time key (not the DOM text, which the overlay itself changes -> double flip)
+      const k = (window.__cpTimerKey || '') + '|' + (document.documentElement.getAttribute('data-face') || '');
       if(k === __ovKey) return;
       __ovKey = k;
       renderOverlay(false);
