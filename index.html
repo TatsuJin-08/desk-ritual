@@ -16143,13 +16143,19 @@ function applyBackground(){
   const yt = document.getElementById('bgYt');
   const muteBtn = document.getElementById('btnVidMute');
 
+  const slideSrc = (typeof window.__cpSlideGet === 'function') ? window.__cpSlideGet() : null;
+
   img.style.display = 'none';
   vid.style.display = 'none';
   yt.style.display = 'none';
   muteBtn.style.display = 'none';
 
-  if(ST.bgType === 'image' && ST.bgVal){
-    img.src = ST.bgVal;
+  if(slideSrc){
+    if(img.src !== slideSrc) img.src = slideSrc;
+    img.style.display = 'block';
+    document.body.classList.add('has-custom-bg');
+  } else if(ST.bgType === 'image' && ST.bgVal){
+    if(img.src !== ST.bgVal) img.src = ST.bgVal;
     img.style.display = 'block';
   } else if((ST.bgType === 'mp4' || ST.bgType === 'video') && ST.bgVal){
     if(vid.src !== ST.bgVal) vid.src = ST.bgVal;
@@ -26493,20 +26499,22 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
 
   // 2. Wallpaper Slideshow Engine (crossfade #bgImg)
   let slideTimer = null;
+  window.__cpSlideGet = function(){
+    try { return (st && st.slides && st.slides.length) ? st.slides[st.slideIdx] : null; } catch(_) { return null; }
+  };
   function applySlide(idx){
     if(!st.slides.length) return;
     st.slideIdx = ((idx % st.slides.length) + st.slides.length) % st.slides.length;
     const img = document.getElementById('bgImg');
     if(!img) return;
-    img.style.opacity = '0.15';
-    setTimeout(() => {
-      img.src = st.slides[st.slideIdx];
-      img.style.display = 'block';
-      document.body.classList.add('has-custom-bg');
-      img.style.opacity = '1';
-    }, 420);
+    // Instant swap: no artificial delay, so a newly chosen photo shows right away
+    img.src = st.slides[st.slideIdx];
+    img.style.display = 'block';
+    document.body.classList.add('has-custom-bg');
+    img.style.opacity = '1';
     save();
     renderSlideshowCard();
+    if(typeof window.applyBackground === 'function') { try { window.applyBackground(); } catch(_){} }
   }
   function nextSlideIdx(){
     const n = st.slides.length;
