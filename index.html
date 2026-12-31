@@ -16130,7 +16130,12 @@ function applyBackground(){
   if(!ST.bgType || ST.bgType === 'none' || (ST.bgType === 'image' && (!ST.bgVal || ST.bgVal === '__IDB_WALLPAPER__'))){
     ST.bgType = 'image';
     ST.bgVal = window.CP_DEFAULT_BG || '';
+    // until the slideshow has loaded its saved photos, don't paint the default (that caused a flash)
+    if(!window.__cpSlidesReady){ const i0=document.getElementById('bgImg'); if(i0) i0.style.display='none'; return applyBackgroundRest(); }
   }
+  return applyBackgroundRest();
+}
+function applyBackgroundRest(){
   document.documentElement.style.setProperty('--bg-dim', (ST.bgDim/100).toFixed(2));
   document.documentElement.style.setProperty('--bg-blur', `${ST.bgBlur}px`);
   document.getElementById('slDim').value = ST.bgDim;
@@ -16154,7 +16159,7 @@ function applyBackground(){
     if(img.src !== slideSrc) img.src = slideSrc;
     img.style.display = 'block';
     document.body.classList.add('has-custom-bg');
-  } else if(ST.bgType === 'image' && ST.bgVal){
+  } else if(ST.bgType === 'image' && ST.bgVal && !(!window.__cpSlidesReady && ST.bgVal === window.CP_DEFAULT_BG)){
     if(img.src !== ST.bgVal) img.src = ST.bgVal;
     img.style.display = 'block';
   } else if((ST.bgType === 'mp4' || ST.bgType === 'video') && ST.bgVal){
@@ -26413,6 +26418,18 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
   }
 
   const st = loadState();
+  // Show the saved wallpaper immediately (no wait for boot) so the user never sees the default first
+  (function applySavedNow(){
+    try{
+      const im = document.getElementById('bgImg');
+      if(st && st.slides && st.slides.length && im){
+        im.src = st.slides[st.slideIdx] || st.slides[0];
+        im.style.display = 'block';
+        document.body.classList.add('has-custom-bg');
+      }
+    }catch(_){}
+    window.__cpSlidesReady = true;
+  })();
   let saveTimer = null;
   function save(){
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(_) {}
@@ -26879,7 +26896,8 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
     renderInsightsCard();
     renderSlideshowCard();
     resetSlideTimer();
-    if(st.slides.length){ try { applySlide(st.slideIdx); } catch(_) {} }
+    window.__cpSlidesReady = true;
+    if(st.slides.length){ try { applySlide(st.slideIdx); } catch(_) {} } else if(typeof window.applyBackground==='function'){ try { window.applyBackground(); } catch(_) {} }
 
     // Weekly non-intrusive backup reminder
     const d = daysSinceBackup();
