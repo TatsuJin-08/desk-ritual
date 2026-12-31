@@ -15234,6 +15234,7 @@ button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
 <script>/* early wallpaper: paint the saved photo before the rest of the page loads */
 (function(){try{var r=localStorage.getItem('cp16_suite_v1');if(!r)return;var st=JSON.parse(r);var arr=st&&st.slides||[];if(!arr.length)return;var u=arr[(st.slideIdx|0)%arr.length]||arr[0];if(!u)return;var c=document.documentElement;c.style.setProperty('--cp-early-wall','url("'+u+'")');c.classList.add('cp-early');}catch(e){}})();</script>
 <style id="cpEarlyCss">html.cp-early body{background-image:var(--cp-early-wall)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#05070c!important}</style>
+<style id="cp-18-only">#cpSigFaceCard{display:none!important}</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;"></canvas>
@@ -15278,7 +15279,7 @@ button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
           <span class="cmdk-kbd">⌘K</span>
         </button>
-        <button class="hdr-item" id="btnFaces" type="button" title="Clock Faces Gallery (101 Designs)">
+        <button class="hdr-item" id="btnFaces" type="button" title="Clock Faces Gallery (18 Designs)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="hdr-lbl">Faces</span>
         </button>
@@ -15354,16 +15355,16 @@ button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
     </button>
   </div>
 
-  <!-- CLOCK FACES (Dedicated Gallery — 101 Designs) -->
+  <!-- CLOCK FACES (Dedicated Gallery — 18 Designs) -->
   <div class="m-body" id="mtab-faces">
     <div class="icard">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <h3 style="margin:0">Clock Face Gallery · <span id="faceCount">101</span> Designs</h3>
+        <h3 style="margin:0">Clock Face Gallery · <span id="faceCount">18</span> Designs</h3>
         <span style="font-size:11px;color:var(--ink-3);padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)">&#9679; Auto-saved in localStorage</span>
       </div>
       <div class="fg-cats" id="faceCats">
         <button type="button" class="fg-cat" data-fcat="studio6"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Table & Studio (18)</button>
-        <button type="button" class="fg-cat on" data-fcat="all"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All (101)</button>
+        <button type="button" class="fg-cat on" data-fcat="all"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All (18)</button>
         <button type="button" class="fg-cat" data-fcat="award"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8" stroke-linejoin="round"/></svg>Award Icons</button>
         <button type="button" class="fg-cat" data-fcat="apple"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 12h6" stroke-linecap="round"/></svg>Apple / StandBy</button>
         <button type="button" class="fg-cat" data-fcat="analog"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>Analog &amp; Bauhaus</button>
@@ -15808,7 +15809,7 @@ button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
         <span id="musicStatusPill" style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.28)">Ready · Spotify Deep Focus</span>
       </div>
       <div id="musicFileProtoWarn" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;margin:6px 0 8px;border-radius:10px;font-size:11.5px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);color:#fde68a">
-        <span>YouTube/Spotify embeds require localhost — run <code>python -m http.server 8000</code> or VS Code Live Server</span>
+        <span>YouTube/Spotify ke liye ye file local folder se khuli hai. Online link se kholo ya local server use karo.</span>
         <a id="musicFileOpenLink" href="https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ" target="_blank" rel="noopener noreferrer" style="padding:4px 10px;border-radius:999px;background:rgba(245,158,11,.24);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap">Open Link in New Tab ↗</a>
       </div>
       <div class="music-embed-wrap" id="musicEmbedWrap" data-player-style="visionos-frosted-card">
@@ -19608,7 +19609,7 @@ function playFlipTick(force){
   <div id="cmdkPanel">
     <div class="cmdk-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-      <input id="cmdkInput" type="text" placeholder="Search 101 clocks, 44 layouts, 44 themes, 40 fonts, actions..." autocomplete="off" spellcheck="false">
+      <input id="cmdkInput" type="text" placeholder="Search clocks, layouts, themes, fonts, actions..." autocomplete="off" spellcheck="false">
       <button type="button" class="cmdk-esc" id="cmdkCloseBtn">ESC</button>
     </div>
     <div id="cmdkList" role="listbox"></div>
@@ -19673,7 +19674,7 @@ function playFlipTick(force){
       { cat:'Action', title:'Switch to Long Break',    sub:'Recharge between cycles',  run: () => { if(typeof setMode==='function') setMode('long'); } },
       { cat:'Action', title:'Toggle Fullscreen',       sub:'Shortcut: F',              run: () => { document.getElementById('btnFull')?.click(); } },
       { cat:'Action', title:'Toggle Zen Auto-Hide',    sub:'Fade header & controls',   run: () => { document.body.classList.toggle('zen-autohide-on'); if(typeof toast==='function') toast(document.body.classList.contains('zen-autohide-on') ? 'Zen Auto-Hide ON' : 'Zen Auto-Hide OFF'); } },
-      { cat:'Action', title:'Open Clock Faces Gallery',sub:'Browse all 101 designs',   run: () => { if(typeof openModal==='function') openModal('faces'); } },
+      { cat:'Action', title:'Open Clock Faces Gallery',sub:'Browse all 18 designs',   run: () => { if(typeof openModal==='function') openModal('faces'); } },
       { cat:'Action', title:'Open Studio & Layouts',   sub:'44 layouts · 44 themes',   run: () => { if(typeof openModal==='function') openModal('studio'); } },
       { cat:'Action', title:'Open Studio 6 Gallery',   sub:'Photorealistic dials',     run: () => { document.getElementById('studio6Modal')?.classList.add('open'); } },
       { cat:'Action', title:'Open Insights & Rings',   sub:'28-day heatmap & stats',   run: () => { if(typeof openModal==='function') openModal('insights'); } },
@@ -19781,7 +19782,7 @@ function playFlipTick(force){
       { cat: 'Action', title: 'Switch to Focus Mode', sub: 'Timer', run: () => document.querySelector('[data-m="focus"]')?.click() },
       { cat: 'Action', title: 'Switch to Short Break', sub: 'Timer', run: () => document.querySelector('[data-m="short"]')?.click() },
       { cat: 'Action', title: 'Switch to Flowmodoro (Count-Up)', sub: 'Timer', run: () => document.querySelector('[data-m="flow"]')?.click() },
-      { cat: 'Action', title: 'Open Clock Face Gallery', sub: '101 Faces', run: () => document.getElementById('btnFaces')?.click() },
+      { cat: 'Action', title: 'Open Clock Face Gallery', sub: '18 Faces', run: () => document.getElementById('btnFaces')?.click() },
       { cat: 'Action', title: 'Open Insights & Backup', sub: 'Stats & JSON', run: () => document.getElementById('btnInsights')?.click() },
       { cat: 'Action', title: 'Open Studio Drawer', sub: 'Layouts, Themes & Sound', run: () => document.getElementById('btnStudio')?.click() },
       { cat: 'Action', title: 'Open Touch Widgets', sub: 'Breathing, Scratchpad & More', run: () => document.getElementById('twToggle')?.click() },
@@ -22198,7 +22199,7 @@ function playFlipTick(force){
     { key: 'brand',    cls: 'hud-hide-brand',    label: 'Top Brand',           desc: 'Memoji + Cadence Pro',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>' },
     { key: 'seg',      cls: 'hud-hide-seg',      label: 'Mode Switcher',       desc: 'Focus · Short · Long · Flow', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2" fill="currentColor"/></svg>' },
     { key: 'cmdk',     cls: 'hud-hide-cmdk',     label: 'Command Palette',     desc: '⌘K Quick Search pill',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>' },
-    { key: 'faces',    cls: 'hud-hide-faces',    label: 'Faces Button',        desc: '101 Clock Faces gallery',     ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>' },
+    { key: 'faces',    cls: 'hud-hide-faces',    label: 'Faces Button',        desc: '18 Clock Faces gallery',     ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>' },
     { key: 'insights', cls: 'hud-hide-insights', label: 'Insights Button',     desc: 'Stats, Chart & CSV Export',   ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 19v-6M10 19V8M15 19v-4M20 19V5" stroke-linecap="round"/></svg>' },
     { key: 'studio',   cls: 'hud-hide-studio',   label: 'Studio Button',       desc: 'Layouts, Themes & Wallpaper', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3" stroke-linecap="round"/></svg>' },
     { key: 'layoutfab', cls: 'hud-hide-layoutfab', label: 'Layout Button', desc: 'Floating layout switcher (bottom dock)', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' },
@@ -24780,7 +24781,7 @@ html.hud-hide-widgets #widgetsTrigger, html.hud-hide-widgets #twToggle, html.hud
         <strong style="color:#c7d2fe">3. Ambient Mix &amp; Focus Guard:</strong> <i>Rain + Brown</i>, <i>40Hz Deep</i>, ya <i>Night Cafe</i> yahin se (ya Queue tab se) chalao — <code>M</code> dabate hi mute ho jayega. <b>Focus Guard</b> ON rakhne par tab switch karte hi alert aayega.
       </div>
       <div style="padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)">
-        <strong style="color:#c7d2fe">4. Customize &amp; Share:</strong> <b>Faces</b> (101 clocks) &amp; <b>Studio</b> (44 Layouts/Themes) use karo, kisi bhi widget ko <code>Ctrl + Drag</code> se move karo, aur upar <b>Copy Theme Link</b> se apna setup share karo. Insights mein 7-day chart, Streak Freeze &amp; CSV/JSON export milta hai.
+        <strong style="color:#c7d2fe">4. Customize &amp; Share:</strong> <b>Faces</b> (18 clocks) &amp; <b>Studio</b> (3 Layouts, 8 Themes) use karo, kisi bhi widget ko <code>Ctrl + Drag</code> se move karo, aur upar <b>Copy Theme Link</b> se apna setup share karo. Insights mein 7-day chart, Streak Freeze &amp; CSV/JSON export milta hai.
       </div>
     </div>
   </div>
@@ -27383,7 +27384,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
 (function initSignatureClockFaces(){
   const KEY = 'cp_sig_face_v1';
   const FACES = [
-    { id: 'none',         name: 'Default (101)',    desc: 'Use regular faces',  prev: '25:00', bg: 'linear-gradient(135deg,#1e1f2e,#4338ca)', fg: '#fff',    ff: 'inherit' },
+    { id: 'none',         name: 'Default',    desc: 'Use regular faces',  prev: '25:00', bg: 'linear-gradient(135deg,#1e1f2e,#4338ca)', fg: '#fff',    ff: 'inherit' },
     { id: 'braun-flip',   name: 'Braun OP-1 Flip',  desc: 'Hardware amber LED', prev: '25:00', bg: 'linear-gradient(180deg,#2b2c30,#1a1b1d)', fg: '#efeae0', ff: 'monospace' },
     { id: 'shibui-washi', name: 'Shibui Washi',     desc: 'Warm serif paper',   prev: '25:00', bg: 'linear-gradient(155deg,#f8f4ec,#e6dece)', fg: '#1f1d1a', ff: 'Georgia,serif' },
     { id: 'cyber-rec',    name: 'Cyber REC HUD',    desc: 'Viewfinder [ ] REC', prev: '25:00', bg: '#08090b',                                 fg: '#fff',    ff: 'monospace' },
@@ -27865,7 +27866,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
       <div class="cp-qa-bar">
         <div>
           <b style="font-size:12px;color:var(--ink-primary,#fff)">Wallpaper Glass Shield</b>
-          <small style="display:block;font-size:10.8px;opacity:.65">33 solid faces → frosted glass when wallpaper is active</small>
+          <small style="display:block;font-size:10.8px;opacity:.65">Solid faces → frosted glass when wallpaper is active</small>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
           <div class="cp16-seg">
