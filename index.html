@@ -15441,215 +15441,6 @@ textarea.rb-in{width:100%;box-sizing:border-box;resize:vertical;font-family:ui-m
 .rb-dl-flip b{font-size:26px;line-height:1.4;color:var(--ink-2)}
 @keyframes rbFlip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
 </style>
-
-<style id="dr-wf5-css">
-  /* ── 5 Wallpaper-First Frameless Clock Faces (106 Gallery Addition) ── */
-  .wf-depth, .wf-corner, .wf-island, .wf-stacked, .wf-outline {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-  .wf-depth {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 2vw;
-  }
-  .wf-depth-k {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.36em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.74);
-    margin-bottom: 6px;
-    text-shadow: 0 1px 12px rgba(0,0,0,0.28);
-  }
-  .wf-depth-t {
-    font-size: clamp(92px, 16vw, 200px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
-    color: rgba(255,255,255,0.88);
-    -webkit-text-stroke: 1px rgba(255,255,255,0.22);
-    text-shadow: 0 10px 40px rgba(0,0,0,0.22), 0 1px 0 rgba(255,255,255,0.35);
-    font-variant-numeric: tabular-nums;
-  }
-  .wf-depth-mtn {
-    position: absolute;
-    left: -12vw;
-    right: -12vw;
-    bottom: -10px;
-    height: 36%;
-    pointer-events: none;
-    opacity: 0.85;
-  }
-
-  .wf-corner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 0;
-  }
-  .wf-corner-t {
-    font-size: clamp(58px, 8.8vw, 128px);
-    font-weight: 200;
-    letter-spacing: -0.04em;
-    line-height: 0.94;
-    color: rgba(255,255,255,0.95);
-    text-shadow: 0 4px 24px rgba(0,0,0,0.3);
-    font-variant-numeric: tabular-nums;
-  }
-  .wf-corner-bar {
-    width: clamp(180px, 22vw, 310px);
-    height: 1.5px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .wf-corner-bar i {
-    display: block;
-    height: 100%;
-    background: #fff;
-    box-shadow: 0 0 10px rgba(255,255,255,0.85);
-    transition: width 0.25s linear;
-  }
-  .wf-quiet {
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.68);
-    text-shadow: 0 1px 10px rgba(0,0,0,0.35);
-  }
-
-  .wf-island {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 22px 10px 16px;
-    border-radius: 999px;
-    background: rgba(10,12,18,0.68) !important;
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(255,255,255,0.18) !important;
-    box-shadow: 0 14px 36px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.12) !important;
-  }
-  .wf-island-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #fbbf24;
-    box-shadow: 0 0 10px #fbbf24, 0 0 18px rgba(251,191,36,0.55);
-    flex-shrink: 0;
-  }
-  body.running .wf-island-dot { animation: wfPulse 2s ease-in-out infinite; }
-  @keyframes wfPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.48;transform:scale(.82)} }
-  .wf-island-t {
-    font-size: clamp(22px, 2.8vw, 34px);
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-  }
-  .wf-island-lbl {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
-  }
-
-  .wf-stacked {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-  .wf-stacked-row {
-    display: flex;
-    align-items: stretch;
-    gap: clamp(16px, 2.2vw, 28px);
-  }
-  .wf-stacked-nums {
-    display: flex;
-    flex-direction: column;
-    line-height: 0.92;
-    font-size: clamp(72px, 11.5vw, 158px);
-    font-weight: 200;
-    letter-spacing: -0.045em;
-    color: #fff;
-    text-shadow: 0 6px 32px rgba(0,0,0,0.24);
-    font-variant-numeric: tabular-nums;
-  }
-  .wf-stacked-nums .sec { color: rgba(255,255,255,0.68); }
-  .wf-stacked-bar {
-    width: 2px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.2);
-    position: relative;
-    overflow: hidden;
-    margin: 8px 0;
-  }
-  .wf-stacked-bar i {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    background: #fff;
-    box-shadow: 0 0 12px rgba(255,255,255,0.75);
-    transition: height 0.25s linear;
-  }
-
-  .wf-outline {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-  .wf-outline-row {
-    display: flex;
-    align-items: center;
-    gap: clamp(18px, 2.8vw, 36px);
-    font-variant-numeric: tabular-nums;
-  }
-  .wf-outline-min {
-    font-size: clamp(68px, 12.5vw, 172px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
-    color: rgba(255,255,255,0.96);
-    text-shadow: 0 8px 34px rgba(0,0,0,0.22);
-  }
-  .wf-outline-sec {
-    font-size: clamp(68px, 12.5vw, 172px);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255,255,255,0.78);
-  }
-  .wf-outline-div {
-    width: 2px;
-    height: clamp(60px, 10vw, 140px);
-    background: rgba(255,255,255,0.22);
-    border-radius: 999px;
-    position: relative;
-    overflow: hidden;
-  }
-  .wf-outline-div i {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    background: rgba(255,255,255,0.92);
-    box-shadow: 0 0 10px rgba(255,255,255,0.6);
-    transition: height 0.25s linear;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wf-island-dot { animation: none !important; }
-  }
-</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;"></canvas>
@@ -15694,7 +15485,7 @@ textarea.rb-in{width:100%;box-sizing:border-box;resize:vertical;font-family:ui-m
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
           <span class="cmdk-kbd">⌘K</span>
         </button>
-        <button class="hdr-item" id="btnFaces" type="button" title="Clock Faces Gallery (106 Designs)">
+        <button class="hdr-item" id="btnFaces" type="button" title="Clock Faces Gallery (18 Designs)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="hdr-lbl">Faces</span>
         </button>
@@ -15770,26 +15561,22 @@ textarea.rb-in{width:100%;box-sizing:border-box;resize:vertical;font-family:ui-m
     </button>
   </div>
 
-  <!-- CLOCK FACES (Dedicated Gallery — 101 Designs) -->
+  <!-- CLOCK FACES (Dedicated Gallery — 18 Designs) -->
   <div class="m-body" id="mtab-faces">
     <div class="icard">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <h3 style="margin:0">Clock Face Gallery · <span id="faceCount">106</span> Designs</h3>
+        <h3 style="margin:0">Clock Face Gallery · <span id="faceCount">18</span> Designs</h3>
         <span style="font-size:11px;color:var(--ink-3);padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)">&#9679; Auto-saved in localStorage</span>
-      </div>
-      <div style="margin-bottom:10px">
-        <input type="search" id="faceSearchInp" placeholder="Search 106 clock faces by name, designer, or category…" aria-label="Search clock faces"
-          style="width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(255,255,255,.05);color:var(--ink,#f4f4f6);font-size:12.5px;outline:none;font-family:inherit">
       </div>
       <div class="fg-cats" id="faceCats">
         <button type="button" class="fg-cat" data-fcat="studio6"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Table & Studio (18)</button>
-        <button type="button" class="fg-cat on" data-fcat="all"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All (106)</button>
-        <button type="button" class="fg-cat" data-fcat="award"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8" stroke-linejoin="round"/></svg>Award (17)</button>
-        <button type="button" class="fg-cat" data-fcat="apple"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 12h6" stroke-linecap="round"/></svg>Apple (16)</button>
-        <button type="button" class="fg-cat" data-fcat="analog"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>Analog (20)</button>
-        <button type="button" class="fg-cat" data-fcat="retro"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2M11 10h6M7 14h10" stroke-linecap="round"/></svg>Retro (25)</button>
-        <button type="button" class="fg-cat" data-fcat="zen"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-dasharray="44 8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2"/></svg>Zen (5)</button>
-        <button type="button" class="fg-cat" data-fcat="minimal"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v12" stroke-linecap="round"/></svg>Minimal (23)</button>
+        <button type="button" class="fg-cat on" data-fcat="all"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All (18)</button>
+        <button type="button" class="fg-cat" data-fcat="award"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8" stroke-linejoin="round"/></svg>Award Icons</button>
+        <button type="button" class="fg-cat" data-fcat="apple"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9 12h6" stroke-linecap="round"/></svg>Apple / StandBy</button>
+        <button type="button" class="fg-cat" data-fcat="analog"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>Analog &amp; Bauhaus</button>
+        <button type="button" class="fg-cat" data-fcat="retro"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2M11 10h6M7 14h10" stroke-linecap="round"/></svg>Retro &amp; Hardware</button>
+        <button type="button" class="fg-cat" data-fcat="zen"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-dasharray="44 8" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2"/></svg>Japanese Ma &amp; Zen</button>
+        <button type="button" class="fg-cat" data-fcat="minimal"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v12" stroke-linecap="round"/></svg>Minimal &amp; Type</button>
       </div>
       <div class="face-grid" id="faceGrid"></div>
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)">
@@ -17919,19 +17706,6 @@ function renderFace(){
     const a = pct*Math.PI*2;
     const sx = 150+Math.sin(a)*102, sy = 150-Math.cos(a)*102;
     mount.innerHTML = `<div class="f-karesansui"><svg viewBox="0 0 300 300"><defs><radialGradient id="sandG_kare" cx="35%" cy="28%" r="75%"><stop offset="0%" stop-color="#f2eadc"/><stop offset="65%" stop-color="#e3d8c4"/><stop offset="100%" stop-color="#c9bc9f"/></radialGradient><radialGradient id="stoneG" cx="34%" cy="30%" r="70%"><stop offset="0%" stop-color="#6b6e72"/><stop offset="55%" stop-color="#3a3d40"/><stop offset="100%" stop-color="#1c1e20"/></radialGradient></defs><circle cx="150" cy="150" r="144" fill="url(#sandG_kare)"/>${rings}<ellipse cx="${sx+4}" cy="${sy+7}" rx="17" ry="13" fill="rgba(40,34,26,.32)" transform="rotate(${pct*360} ${sx} ${sy})"/><ellipse cx="${sx}" cy="${sy}" rx="17" ry="13" fill="url(#stoneG)" transform="rotate(${pct*360} ${sx} ${sy})"/></svg><div class="ks-mid"><b class="tnum">${tStr}</b><span>${lbl}</span></div></div>`;
-  } else if(ST.face === 'wf_depth'){
-    mount.innerHTML = `<div class="wf-depth" aria-label="iOS Depth Effect"><div class="wf-depth-k">${lbl}</div><div class="wf-depth-t tnum">${tStr}</div><svg class="wf-depth-mtn" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 C140,68 250,40 375,78 C495,112 585,126 700,82 C815,38 910,64 1000,90 L1000,180 L0,180 Z" fill="rgba(12,18,30,0.62)"/></svg></div>`;
-  } else if(ST.face === 'wf_corner'){
-    const w = Math.max(0, Math.min(100, pct * 100)).toFixed(2);
-    mount.innerHTML = `<div class="wf-corner" aria-label="Bottom-Left Corner Zero Box"><div class="wf-corner-t tnum">${tStr}</div><div class="wf-corner-bar"><i style="width:${w}%"></i></div><div class="wf-quiet">${lbl} · ${running ? 'RUNNING' : 'READY'}</div></div>`;
-  } else if(ST.face === 'wf_island'){
-    mount.innerHTML = `<div class="wf-island" aria-label="Top-Center Dynamic Island"><span class="wf-island-dot" aria-hidden="true"></span><span class="wf-island-t tnum">${tStr}</span><span class="wf-island-lbl">${lbl}</span></div>`;
-  } else if(ST.face === 'wf_stacked'){
-    const h = Math.max(0, Math.min(100, pct * 100)).toFixed(2);
-    mount.innerHTML = `<div class="wf-stacked" aria-label="Stacked Left-Edge"><div class="wf-stacked-row"><div class="wf-stacked-nums tnum"><span class="min" data-cp-dslot="min">${mm}</span><span class="sec" data-cp-dslot="sec">${ss}</span></div><div class="wf-stacked-bar"><i style="height:${h}%"></i></div></div><div class="wf-quiet">${lbl} · ${running ? 'RUNNING' : 'READY'}</div></div>`;
-  } else if(ST.face === 'wf_outline'){
-    const remH = Math.max(0, Math.min(100, (1 - pct) * 100)).toFixed(2);
-    mount.innerHTML = `<div class="wf-outline" aria-label="Split Outline Misty Editorial"><div class="wf-outline-row tnum"><span class="wf-outline-min" data-cp-dslot="min">${mm}</span><div class="wf-outline-div"><i style="height:${remH}%"></i></div><span class="wf-outline-sec" data-cp-dslot="sec">${ss}</span></div><div class="wf-quiet">${lbl} · ${running ? 'PAUSE' : 'START'}</div></div>`;
   } else {
     mount.innerHTML = `
       <div class="f-zen">
@@ -18651,33 +18425,17 @@ function playFlipTick(force){
     {id:'apple_standby_pill',name:'StandBy Pill Stack',meta:'Plus Jakarta + Capsule',cat:'apple',badge:'NEW',sw:'background:#1A1918;color:#C89D54',txt:'25 |'},
     {id:'eink_kindle_paper',name:'E-Ink Kindle Paper',meta:'Matte Newsreader · Zero Glow',cat:'minimal',badge:'NEW',sw:'background:#FBF9F5;color:#1F1E1C;font-family:Georgia,serif',txt:'25:00'},
     {id:'nixie_filament_min',name:'Nixie Filament Min',meta:'Kinpaku Glass Tube',cat:'retro',badge:'NEW',sw:'background:#1A1918;color:#C89D54',txt:'25:00'},
-    {id:'casio_f91w_washi',name:'Casio F-91W Washi',meta:'Calm Grey-Green LCD',cat:'retro',badge:'NEW',sw:'background:#C9D0C1;color:#1D261B',txt:'25:00'},
-    {id:'wf_depth',name:'iOS Depth Effect',meta:'Behind Horizon · Frameless',cat:'apple',badge:'NEW',sw:'background:linear-gradient(180deg,#274060,#8da9c4 65%,#111827 66%);color:#fff',txt:'25:00'},
-    {id:'wf_corner',name:'Bottom-Left Zero Box',meta:'92% Open Wallpaper · Hairline',cat:'minimal',badge:'NEW',sw:'background:#0b132b;color:#f8fafc;border-color:rgba(255,255,255,.16)',txt:'25:00'},
-    {id:'wf_island',name:'Dynamic Island Pill',meta:'Floating Frosted Capsule',cat:'apple',badge:'NEW',sw:'background:#0d0f16;color:#fbbf24;border-color:rgba(255,255,255,.2)',txt:'● 25:00'},
-    {id:'wf_stacked',name:'Stacked Left-Edge',meta:'No Colon · Vertical Bar',cat:'minimal',badge:'NEW',sw:'background:#1d322e;color:#f8fafc',txt:'25 / 00'},
-    {id:'wf_outline',name:'Split Outline',meta:'Misty Editorial · Hollow Sec',cat:'minimal',badge:'NEW',sw:'background:#2d3748;color:#fff;border-color:rgba(255,255,255,.22)',txt:'25 | 00'}
-  ])();
+    {id:'casio_f91w_washi',name:'Casio F-91W Washi',meta:'Calm Grey-Green LCD',cat:'retro',badge:'NEW',sw:'background:#C9D0C1;color:#1D261B',txt:'25:00'}
+  ])().filter(f => KEEP_FACES.includes(f.id));
 
   let curCat = 'all';
-  let curQ = '';
   const grid = document.getElementById('faceGrid');
   const cnt = document.getElementById('faceCount');
-  const searchInp = document.getElementById('faceSearchInp');
   if(!grid) return;
-  if(searchInp){
-    searchInp.addEventListener('input', () => {
-      curQ = (searchInp.value || '').trim().toLowerCase();
-      draw();
-    });
-  }
 
   function draw(){
     const STUDIO6_IDS = ['liquid','solari','casio','braun','bauhaus','karesansui','muji_lcd','lemnos_muku','braun_bc12','pixel_matrix','rams_ceramic','nixie_desk','seiko_pyramid','f91w_lcd','binary_bcd','word_clock','vfd_cyan','polar_rings'];
-    let list = curCat === 'all' ? FACES : (curCat === 'studio6' ? STUDIO6_IDS.map(id => FACES.find(f => f.id === id)).filter(Boolean) : FACES.filter(f => f.cat === curCat));
-    if(curQ){
-      list = list.filter(f => (`${f.name} ${f.meta} ${f.cat} ${f.id}`).toLowerCase().includes(curQ));
-    }
+    const list = curCat === 'all' ? FACES : (curCat === 'studio6' ? STUDIO6_IDS.map(id => FACES.find(f => f.id === id)).filter(Boolean) : FACES.filter(f => f.cat === curCat));
     if(cnt) cnt.textContent = list.length;
     grid.innerHTML = list.map(f =>
       `<button type="button" class="fg-card${ST.face===f.id?' on':''}" data-face="${f.id}">
@@ -20251,7 +20009,7 @@ function playFlipTick(force){
       { cat: 'Action', title: 'Switch to Focus Mode', sub: 'Timer', run: () => document.querySelector('[data-m="focus"]')?.click() },
       { cat: 'Action', title: 'Switch to Short Break', sub: 'Timer', run: () => document.querySelector('[data-m="short"]')?.click() },
       { cat: 'Action', title: 'Switch to Flowmodoro (Count-Up)', sub: 'Timer', run: () => document.querySelector('[data-m="flow"]')?.click() },
-      { cat: 'Action', title: 'Open Clock Face Gallery', sub: '106 Faces', run: () => document.getElementById('btnFaces')?.click() },
+      { cat: 'Action', title: 'Open Clock Face Gallery', sub: '18 Faces', run: () => document.getElementById('btnFaces')?.click() },
       { cat: 'Action', title: 'Open Insights & Backup', sub: 'Stats & JSON', run: () => document.getElementById('btnInsights')?.click() },
       { cat: 'Action', title: 'Open Studio Drawer', sub: 'Layouts, Themes & Sound', run: () => document.getElementById('btnStudio')?.click() },
       { cat: 'Action', title: 'Open Touch Widgets', sub: 'Breathing, Scratchpad & More', run: () => document.getElementById('twToggle')?.click() },
@@ -22723,7 +22481,7 @@ function playFlipTick(force){
     { key: 'brand',    cls: 'hud-hide-brand',    label: 'Top Brand',           desc: 'Memoji + Desk Ritual',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>' },
     { key: 'seg',      cls: 'hud-hide-seg',      label: 'Mode Switcher',       desc: 'Focus · Short · Long · Flow', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2" fill="currentColor"/></svg>' },
     { key: 'cmdk',     cls: 'hud-hide-cmdk',     label: 'Command Palette',     desc: '⌘K Quick Search pill',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>' },
-    { key: 'faces',    cls: 'hud-hide-faces',    label: 'Faces Button',        desc: '106 Clock Faces gallery',     ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>' },
+    { key: 'faces',    cls: 'hud-hide-faces',    label: 'Faces Button',        desc: '18 Clock Faces gallery',     ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>' },
     { key: 'insights', cls: 'hud-hide-insights', label: 'Insights Button',     desc: 'Stats, Chart & CSV Export',   ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 19v-6M10 19V8M15 19v-4M20 19V5" stroke-linecap="round"/></svg>' },
     { key: 'studio',   cls: 'hud-hide-studio',   label: 'Studio Button',       desc: 'Layouts, Themes & Wallpaper', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3" stroke-linecap="round"/></svg>' },
     { key: 'layoutfab', cls: 'hud-hide-layoutfab', label: 'Layout Button', desc: 'Floating layout switcher (bottom dock)', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' },
@@ -25305,7 +25063,7 @@ html.hud-hide-widgets #widgetsTrigger, html.hud-hide-widgets #twToggle, html.hud
         <strong style="color:#c7d2fe">3. Ambient Mix &amp; Focus Guard:</strong> <i>Rain + Brown</i>, <i>40Hz Deep</i>, ya <i>Night Cafe</i> yahin se (ya Queue tab se) chalao — <code>M</code> dabate hi mute ho jayega. <b>Focus Guard</b> ON rakhne par tab switch karte hi alert aayega.
       </div>
       <div style="padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)">
-        <strong style="color:#c7d2fe">4. Customize &amp; Share:</strong> <b>Faces</b> (106 clocks) &amp; <b>Studio</b> (3 Layouts, 8 Themes) use karo, kisi bhi widget ko <code>Ctrl + Drag</code> se move karo, aur upar <b>Copy Theme Link</b> se apna setup share karo. Insights mein 7-day chart, Streak Freeze &amp; CSV/JSON export milta hai.
+        <strong style="color:#c7d2fe">4. Customize &amp; Share:</strong> <b>Faces</b> (18 clocks) &amp; <b>Studio</b> (3 Layouts, 8 Themes) use karo, kisi bhi widget ko <code>Ctrl + Drag</code> se move karo, aur upar <b>Copy Theme Link</b> se apna setup share karo. Insights mein 7-day chart, Streak Freeze &amp; CSV/JSON export milta hai.
       </div>
     </div>
   </div>
