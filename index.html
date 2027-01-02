@@ -15852,7 +15852,9 @@ textarea.rb-in{width:100%;box-sizing:border-box;resize:vertical;font-family:ui-m
         <button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytzoom="1.25">Zoom</button>
         <button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytzoom="1.48">Cinema</button>
       </div>
-      <p style="font-size:11.5px;color:var(--ink-3);margin:8px 0 0">Supports YouTube (watch / youtu.be / shorts / live) and direct .mp4 / .webm links. Plays automatically behind the timer in full-bleed loop.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px"><span style="font-size:11.5px;font-weight:600">Quality</span><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytq="auto">Auto</button><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytq="medium">360p</button><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytq="large">480p</button><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytq="hd720">720p</button><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytq="hd1080">1080p</button><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytq="hd2160">4K</button></div>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:10px"><span style="font-size:11.5px;font-weight:600">Sound</span><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytsound="on">🔊 On</button><button type="button" class="btn-g" style="padding:4px 9px;font-size:11px" data-ytsound="off">🔇 Off</button></div>
+<p style="font-size:11.5px;color:var(--ink-3);margin:8px 0 0">Supports YouTube (watch / youtu.be / shorts / live) and direct .mp4 / .webm links. Plays automatically behind the timer in full-bleed loop.</p>
       <p id="ytLocalWarn" style="display:none;font-size:11px;color:#fbbf24;margin:6px 0 0;line-height:1.45">Tip: Local <code>file://</code> se kholne par YouTube Error 153 de sakta hai. Folder mein <code>python -m http.server 8000</code> chala kar <code>http://localhost:8000/cadence_pro_studio_focus_timer10.0.html</code> kholo (ya VS Code Live Server use karo).</p>
     </div>
 
@@ -35023,5 +35025,41 @@ html[data-theme="light"] .cp-qg-card{
 })();
 </script>
 <style id="fs-hide-dock">body.zen #cpDock, html:fullscreen #cpDock{display:none!important}</style>
+<style>[data-ytq].on{outline:2px solid var(--accent,#fbbf24)}</style>
+<script>
+(function(){
+  const W={medium:640,large:854,hd720:1280,hd1080:1920,hd2160:3840};
+  function fit(){
+    const z=parseFloat(document.documentElement.style.getPropertyValue('--yt-zoom'))||1.22;
+    let q='auto'; try{ q=ST.ytQuality||'auto'; }catch(_){}
+    const cover=Math.max(innerWidth, innerHeight*16/9), w=W[q]||Math.round(cover), h=Math.round(w*9/16);
+    const css={width:w+'px',height:h+'px','max-width':'none','max-height':'none',transform:'translate(-50%,-50%) scale('+(cover/w*z).toFixed(4)+')'};
+    ['bgYt','ytBgVideoIframe'].forEach(id=>{
+      const f=document.getElementById(id); if(!f) return;
+      for(const k in css) f.style.setProperty(k,css[k],'important');
+    });
+  }
+  addEventListener('resize',fit);
+  ['input','click'].forEach(e=>document.addEventListener(e,()=>setTimeout(fit,0)));
+  setInterval(fit,1000); fit();
+})();
+</script>
+<style>[data-ytsound].on{outline:2px solid var(--accent,#fbbf24)}</style>
+<script>
+(function(){
+  function sync(){
+    const v=document.getElementById('bgVid'); if(v) v.muted=ytMuted;
+    const f=document.getElementById('bgYt');
+    if(f&&f.getAttribute('src')&&f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'command',func:ytMuted?'mute':'unMute',args:[]}),'*');
+    document.querySelectorAll('[data-ytsound]').forEach(b=>b.classList.toggle('on',(b.dataset.ytsound==='off')===ytMuted));
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ytsound]');
+    if(b){ ytMuted=b.dataset.ytsound==='off'; toast(ytMuted?'Video sound off':'Video sound on'); }
+    setTimeout(sync,0);
+  });
+  setInterval(sync,1500); sync();
+})();
+</script>
 </body>
 </html>
