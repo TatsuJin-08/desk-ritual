@@ -85,7 +85,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self';">
-<title>Cadence Pro — Studio Focus & Timer</title>
+<title>Desk Ritual — Studio Focus & Timer</title>
 <style>
 :root{
   --font:"SF Pro Display","Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
@@ -14622,7 +14622,38 @@ html[data-cp-seccol="1"] #faceMount [data-cp-dslot="sec"] span {
 
 
 /* Universal Min / Sec Split Rules for ALL Clocks (DOM + SVG + Flip + Stacked) */
-.cp-split-min, .cp-split-sec, .cp-split-col { display: inline; font: inherit; color: inherit; }
+.cp-split-min, .cp-split-sec, .cp-split-col,
+#faceMount .cp-split-min,
+#faceMount .cp-split-sec,
+#faceMount .cp-split-col,
+#faceMount [data-cp-dslot="min"].cp-split-min,
+#faceMount [data-cp-dslot="sec"].cp-split-sec {
+  display: inline !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  font-family: inherit !important;
+  font-variant: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+  text-shadow: inherit !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  gap: 0 !important;
+  background: none !important;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  height: auto !important;
+  opacity: 1 !important;
+  vertical-align: baseline !important;
+}
 html[data-cp-minfont="1"] #faceMount [data-cp-dslot="min"],
 html[data-cp-minfont="1"] #faceMount [data-cp-dslot="min"] .rg-digit,
 html[data-cp-minfont="1"] #faceMount [data-cp-dslot="min"] .sf-top,
@@ -14655,8 +14686,18 @@ html[data-cp-seccol="1"] #faceMount [data-cp-dslot="sec"] span {
   color: var(--cp-sec-col) !important;
   fill: var(--cp-sec-col) !important;
 }
-html[data-cp-mincol="1"] #faceMount tspan[data-cp-dslot="min"] { fill: var(--cp-min-col) !important; }
-html[data-cp-seccol="1"] #faceMount tspan[data-cp-dslot="sec"] { fill: var(--cp-sec-col) !important; }
+html[data-cp-minfont="1"] #faceMount .cp-split-min[data-cp-dslot="min"],
+html[data-cp-minfont="1"] #faceMount [data-cp-dslot="min"].cp-split-min { font-family: var(--cp-min-font) !important; }
+html[data-cp-secfont="1"] #faceMount .cp-split-sec[data-cp-dslot="sec"],
+html[data-cp-secfont="1"] #faceMount [data-cp-dslot="sec"].cp-split-sec { font-family: var(--cp-sec-font) !important; }
+html[data-cp-mincol="1"] #faceMount .cp-split-min[data-cp-dslot="min"],
+html[data-cp-mincol="1"] #faceMount [data-cp-dslot="min"].cp-split-min { color: var(--cp-min-col) !important; }
+html[data-cp-seccol="1"] #faceMount .cp-split-sec[data-cp-dslot="sec"],
+html[data-cp-seccol="1"] #faceMount [data-cp-dslot="sec"].cp-split-sec { color: var(--cp-sec-col) !important; }
+html[data-cp-mincol="1"] #faceMount tspan[data-cp-dslot="min"],
+html[data-cp-mincol="1"] #faceMount g[data-cp-dslot="min"] polygon { fill: var(--cp-min-col) !important; }
+html[data-cp-seccol="1"] #faceMount tspan[data-cp-dslot="sec"],
+html[data-cp-seccol="1"] #faceMount g[data-cp-dslot="sec"] polygon { fill: var(--cp-sec-col) !important; }
 </style>
 
 <style id="cp-auto-contrast-v1-css">
@@ -15281,6 +15322,125 @@ button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
 .p1-src a{display:block;color:inherit;opacity:.8;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:560px){.p1-add{grid-template-columns:1fr}.p1-math{display:none}}
 </style>
+<style id="cpRbCss">
+/* ===== Roadmap, deadline overlay and Progress & Habits (cp_roadmap_v1, cp_habits_v1) ===== */
+.rb-wrap{display:flex;flex-direction:column;gap:12px}
+.rb-wrap h3,.rb-card h3{margin:0}
+.rb-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rb-sub{font-size:11.5px;color:var(--ink-3)}
+.rb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rb-in{background:var(--glass-soft);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:7px 10px;font:inherit;font-size:12px;min-width:0}
+.rb-in:focus{outline:none;border-color:var(--accent)}
+textarea.rb-in{width:100%;box-sizing:border-box;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.rb-btn{background:var(--glass-soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.rb-btn:hover:not([disabled]){background:var(--glass-hover)}
+.rb-btn[disabled]{opacity:.45;cursor:default}
+.rb-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.rb-btn.warn{color:var(--accent-3);border-color:rgba(255,122,122,.45)}
+.rb-btn.ico{padding:3px 8px;line-height:1.2}
+.rb-t-meta{font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.rb-ellip{display:inline-block;max-width:58%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.rb-empty{font-size:12px;color:var(--ink-3);padding:4px 2px}
+.rb-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rb-kpi{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rb-k-lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3)}
+.rb-k-big{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.rb-k-big small{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.rb-k-sub{font-size:11.5px;color:var(--ink-2)}
+.rb-k-tag{align-self:flex-start;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--glass-soft)}
+.rb-k-tag.ok{color:#34d399;border-color:rgba(52,211,153,.45)}
+.rb-k-tag.bad{color:var(--accent-3);border-color:rgba(255,122,122,.45)}
+.rb-bar{height:6px;border-radius:999px;background:var(--glass-soft);overflow:hidden;margin-top:4px}
+.rb-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s ease}
+.rb-switch{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.rb-switch b{position:relative;width:34px;height:20px;border-radius:999px;background:var(--glass-hover);border:1px solid var(--line);transition:background .2s}
+.rb-switch b::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.rb-switch[aria-checked="true"] b{background:var(--accent);border-color:var(--accent)}
+.rb-switch[aria-checked="true"] b::after{transform:translateX(14px)}
+.rb-facebar{display:flex;flex-direction:column;gap:10px}
+.rb-styles{display:flex;flex-wrap:wrap;gap:6px}
+.rb-style{background:var(--glass-soft);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:5px 11px;font:inherit;font-size:11.5px;cursor:pointer}
+.rb-style.on{border-color:var(--accent);color:var(--ink);background:rgba(123,114,255,.16)}
+.rb-mini{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.rb-mini b{color:var(--ink)}
+.rb-phase{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--glass-soft)}
+.rb-ph-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rb-ph-title{flex:1;min-width:0;background:none;border:0;padding:0;color:var(--ink);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.rb-topic{display:flex;align-items:center;gap:10px;padding:6px 2px;border-top:1px solid var(--line)}
+.rb-topic.done .rb-t-title{text-decoration:line-through;color:var(--ink-3)}
+.rb-chk{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line-strong);background:transparent;color:#fff;font-size:12px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.rb-chk.on{background:var(--accent);border-color:var(--accent)}
+.rb-t-title{flex:1;min-width:0;font-size:12.5px;overflow-wrap:anywhere}
+.rb-bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rb-span2{grid-column:span 2}
+.rb-card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rb-hero-num{font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.rb-hero-num small{font-size:13px;font-weight:600;color:var(--ink-2)}
+.rb-hero-row{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2)}
+.rb-ring{position:relative;width:128px;height:128px;align-self:center}
+.rb-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rb-ring circle{fill:none;stroke-width:9}
+.rb-ring .trk{stroke:var(--glass-soft)}
+.rb-ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.rb-ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--ink-3)}
+.rb-ring-txt b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rb-miles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rb-mile{border:1px dashed var(--line);border-radius:12px;padding:9px 6px;text-align:center;font-size:11px;color:var(--ink-3)}
+.rb-mile b{display:block;font-size:13px;color:var(--ink-2)}
+.rb-mile.on{border-style:solid;border-color:var(--accent);background:rgba(123,114,255,.14)}
+.rb-mile.on b{color:var(--ink)}
+.rb-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:4px}
+.rb-tile{width:100%;aspect-ratio:1;border-radius:5px;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.07)}
+.rb-tile.lv1{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.rb-tile.lv2{background:color-mix(in srgb,var(--accent) 55%,transparent)}
+.rb-tile.lv3{background:color-mix(in srgb,var(--accent) 78%,transparent)}
+.rb-tile.lv4{background:var(--accent)}
+.rb-tile.rst{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.rb-tile.today{outline:1px solid var(--ink);outline-offset:1px}
+.rb-habit{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.rb-sq{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:1.5px solid var(--line-strong);background:transparent;color:#fff;font-size:13px;cursor:pointer;padding:0}
+.rb-sq.on{background:var(--accent);border-color:var(--accent)}
+.rb-dots{display:flex;gap:3px;flex:0 1 auto}
+.rb-dots i{width:7px;height:7px;border-radius:50%;background:var(--glass-hover)}
+.rb-dots i.on{background:var(--accent)}
+.rb-week{display:flex;align-items:flex-end;gap:8px;height:130px}
+.rb-wk-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.rb-wk-bar{width:100%;max-width:28px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--accent-2),var(--accent))}
+.rb-wk-lbl{font-size:10px;color:var(--ink-3)}
+@media (max-width:640px){.rb-kpis,.rb-bento,.rb-miles{grid-template-columns:1fr}.rb-span2{grid-column:auto}}
+/* Deadline overlay on the timer face (sits over main.timer-stage; only buttons take pointer events) */
+#cpDlLayer{position:absolute;inset:0;pointer-events:none;z-index:4}
+#cpDlLayer[hidden]{display:none}
+.rb-dl-pill{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 6px 9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line-strong);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);font-size:12px;white-space:nowrap}
+.rb-dl-track{position:absolute;left:16px;right:16px;bottom:4px;height:2px;border-radius:2px;background:var(--glass-hover);overflow:hidden}
+.rb-dl-track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.rb-dl-x{pointer-events:auto;background:var(--glass-soft);border:1px solid var(--line);color:var(--ink);border-radius:999px;width:22px;height:22px;line-height:1;cursor:pointer;padding:0;font:inherit}
+.rb-dl-ring{position:absolute}
+.rb-dl-ring svg{display:block;overflow:visible;filter:drop-shadow(0 0 7px rgba(52,211,153,.6))}
+.rb-dl-ring ellipse{fill:none;stroke-width:2.6}
+.rb-dl-ring .trk{stroke:rgba(255,255,255,.10)}
+.rb-dl-ring .fg{stroke:#34d399;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.rb-dl-badge{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid rgba(52,211,153,.5);color:#6ee7b7;font-size:12px;white-space:nowrap}
+.rb-dl-hud{position:absolute;top:14px;right:14px;min-width:168px;padding:12px 14px;border-radius:16px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45);color:#fde68a;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rb-hud-k{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.rb-hud-v{display:block;font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.rb-hud-v small{font-size:14px;font-weight:600}
+.rb-hud-ph{display:block;font-size:11px;margin:2px 0 8px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-seg{display:flex;gap:3px;height:6px}
+.rb-seg i{display:block;min-width:4px;border-radius:3px;background:rgba(251,191,36,.25);overflow:hidden}
+.rb-seg u{display:block;height:100%;background:#fbbf24}
+.rb-dl-horizon{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--glass);border-top:1px solid var(--line-strong);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.rb-hz-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(123,114,255,.38),rgba(94,231,247,.22))}
+.rb-hz-txt{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;height:100%;padding:0 18px;color:var(--ink);font-size:12px}
+.rb-hz-txt span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-dl-flip{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:flex;align-items:flex-start;gap:8px;perspective:400px}
+.rb-flip{display:flex;flex-direction:column;align-items:center;gap:4px}
+.rb-flip small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.rb-flip-tile{display:block;min-width:58px;padding:5px 0;border-radius:10px;text-align:center;font-size:24px;font-weight:700;color:#f4f6fc;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#1d2238,#10132a);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.35);transform-origin:50% 100%}
+.rb-flip-tile.flip{animation:rbFlip .5s ease}
+.rb-dl-flip b{font-size:26px;line-height:1.4;color:var(--ink-2)}
+@keyframes rbFlip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;"></canvas>
@@ -15302,12 +15462,12 @@ button:active,a:active,[role="button"]:active{transform:scale(.96)!important}
 
 <div class="shell" id="app-shell">
   <header class="top app-header chrome-fade">
-    <div class="top-left" title="Cadence Pro — Deep Focus Studio">
+    <div class="top-left" title="Desk Ritual — Deep Focus Studio">
       <button class="avatar-btn" id="btnAvatar" title="Change Memoji" type="button">
         <img id="activeAvatar" alt="Memoji">
       </button>
       <div class="brand-meta">
-        <b>Cadence Pro</b>
+        <b>Desk Ritual</b>
         <span id="activeSub" class="sr-sub">Deep Focus Studio</span>
       </div>
     </div>
@@ -16719,7 +16879,7 @@ function proPixelSvg(str, color='#ffffff', colonOn=true){
 
       case 'casio_f91w_washi':
         mount.innerHTML = `<div class="cf22 cf22-casio">
-          <div class="cf22-casio-top"><span>CADENCE F-91W</span><span>${lbl} · ${ses}/04</span></div>
+          <div class="cf22-casio-top"><span>DESK RITUAL F-91W</span><span>${lbl} · ${ses}/04</span></div>
           <div class="cf22-casio-num">${mm}:${ss}</div>
           <div class="cf22-bleed-sub" style="color:var(--cf-ink-2)">LCD · ${Math.round(pct*100)}%</div>
         </div>`;
@@ -16752,7 +16912,7 @@ function renderFace(){
     if(zpt) zpt.textContent = running ? 'Pause' : 'Start';
     document.body.classList.toggle('running', running);
     document.documentElement.dataset.mode = ST.mode;
-    document.title = running ? `${tStr} · Cadence Pro` : 'Cadence Pro — Studio Focus & Timer';
+    document.title = running ? `${tStr} · Desk Ritual` : 'Desk Ritual — Studio Focus & Timer';
     document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === ST.mode));
     document.querySelectorAll('button[data-face]').forEach(b => b.classList.toggle('on', !document.documentElement.hasAttribute('data-sig-face') && b.dataset.face === ST.face));
     window.__CP_TIMER_STATE = {
@@ -17288,7 +17448,7 @@ function renderFace(){
   } else if(ST.face === 'terminal'){
     const filled = Math.round(pct*20);
     const bar = '█'.repeat(filled) + '░'.repeat(20-filled);
-    mount.innerHTML = `<div class="f-terminal"><div class="tr-cmd">$ cadence --mode=${ST.mode} --run</div><b class="tnum">${tStr}</b><div class="tr-bar">[${bar}] ${Math.round(pct*100)}%</div></div>`;
+    mount.innerHTML = `<div class="f-terminal"><div class="tr-cmd">$ desk-ritual --mode=${ST.mode} --run</div><b class="tnum">${tStr}</b><div class="tr-bar">[${bar}] ${Math.round(pct*100)}%</div></div>`;
   } else if(ST.face === 'neon'){
     mount.innerHTML = `<div class="f-neon"><b class="tnum">${tStr}</b><span>${lbl}</span></div>`;
   } else if(ST.face === 'minimal'){
@@ -17565,7 +17725,7 @@ function renderFace(){
   document.body.classList.toggle('running', running);
   document.documentElement.setAttribute('data-running', running ? '1' : '0');
   document.documentElement.dataset.mode = ST.mode;
-  document.title = running ? `${tStr} · Cadence Pro` : 'Cadence Pro — Studio Focus & Timer';
+  document.title = running ? `${tStr} · Desk Ritual` : 'Desk Ritual — Studio Focus & Timer';
 
   document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === ST.mode));
   document.querySelectorAll('button[data-face]').forEach(b => b.classList.toggle('on', !document.documentElement.hasAttribute('data-sig-face') && b.dataset.face === ST.face));
@@ -18746,7 +18906,7 @@ function playFlipTick(force){
       return;
     }
 
-    const headTitle = lay === 'github-readme-focus' ? 'cadence / focus-session' : 'Focus Queue';
+    const headTitle = lay === 'github-readme-focus' ? 'desk-ritual / focus-session' : 'Focus Queue';
     el.innerHTML = `<div class="sw-inner">
       <div class="sw-card sw-tasks-card">
         <div class="sw-head"><span>${headTitle}</span><b>${doneCnt}/${tasks.length}</b></div>
@@ -19707,7 +19867,7 @@ function playFlipTick(force){
     try{
       const payload = {
         exportedAt: new Date().toISOString(),
-        app: 'Cadence Pro Studio',
+        app: 'Desk Ritual Studio',
         state: typeof ST !== 'undefined' ? ST : {},
         layout: localStorage.getItem('cadence_layout') || '',
         theme: localStorage.getItem('cadence_ui_theme') || '',
@@ -19718,7 +19878,7 @@ function playFlipTick(force){
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'cadence-pro-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.download = 'desk-ritual-backup-' + new Date().toISOString().slice(0,10) + '.json';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -20384,7 +20544,7 @@ function playFlipTick(force){
         if(k && (k.startsWith('cadence') || k.startsWith('cp1') || k.startsWith('cp_'))) allKeys[k] = localStorage.getItem(k) || '';
       }
       const payload = {
-        app: 'Cadence Pro Studio',
+        app: 'Desk Ritual Studio',
         version: 'v5',
         exportedAt: new Date().toISOString(),
         state: typeof ST !== 'undefined' ? ST : {},
@@ -20409,7 +20569,7 @@ function playFlipTick(force){
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'cadence-pro-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.download = 'desk-ritual-backup-' + new Date().toISOString().slice(0,10) + '.json';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -20431,7 +20591,7 @@ function playFlipTick(force){
         const data = (window.__cpSec && window.__cpSec.safeJsonParse) ? window.__cpSec.safeJsonParse(rawTxt, null) : JSON.parse(rawTxt);
         const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
         // Accept Export Backup ({state, prefs, keys}) and Insights ".json" download ({keys}); anything else is rejected
-        if(!isObj(data) || !(isObj(data.state) || isObj(data.keys) || isObj(data.prefs))) throw new Error('not a Cadence backup');
+        if(!isObj(data) || !(isObj(data.state) || isObj(data.keys) || isObj(data.prefs))) throw new Error('not a Desk Ritual backup');
         // Main state comes from data.state, or from the same key inside keys[] (Insights format). It is sanitized and written once, never raw
         const STATE_KEY = 'cadence-pro-studio-v2';
         let stateSrc = isObj(data.state) ? data.state : null;
@@ -20489,7 +20649,7 @@ function playFlipTick(force){
 // === 4 Pro-Level Productivity & Native-OS Polish Features ===
 (function initProOsPolish(){
   const KEY_REFL = 'cadence_reflections_v1';
-  const defaultTitle = 'Cadence Pro — Deep Focus Studio';
+  const defaultTitle = 'Desk Ritual — Deep Focus Studio';
   let favCanvas = null;
   let lastFavKey = '';
   let wakeLock = null;
@@ -20584,7 +20744,7 @@ function playFlipTick(force){
     const subj = getActiveSubject();
     if(flowActive){
       const t = fmtSec(flowElapsed);
-      document.title = isRun ? `(${t}) ${subj} · Flow · Cadence Pro` : defaultTitle;
+      document.title = isRun ? `(${t}) ${subj} · Flow · Desk Ritual` : defaultTitle;
       updateFaviconRing((flowElapsed % 3600) / 3600, isRun);
       return;
     }
@@ -20592,7 +20752,7 @@ function playFlipTick(force){
     const tSec = typeof total !== 'undefined' && total > 0 ? total : 1;
     const pct = Math.max(0, Math.min(1, 1 - rSec / tSec));
     if(isRun){
-      document.title = `(${fmtSec(rSec)}) ${subj} · Cadence Pro`;
+      document.title = `(${fmtSec(rSec)}) ${subj} · Desk Ritual`;
     } else {
       document.title = defaultTitle;
     }
@@ -20759,7 +20919,7 @@ function playFlipTick(force){
 
   function populatePipWindow(win){
     const d = win.document;
-    d.head.innerHTML = `<title>Cadence Pro · PiP</title><style>
+    d.head.innerHTML = `<title>Desk Ritual · PiP</title><style>
       *{box-sizing:border-box;margin:0;padding:0}
       body{background:#121318;color:#FBF9F5;font-family:Inter,system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
       #pipSub{font-size:11px;opacity:.68;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -21781,7 +21941,9 @@ function playFlipTick(force){
     { id: 'motion',   label: 'Motion' },
     { id: 'music',    label: 'Music' },
     { id: 'insights', label: 'Insights' },
-    { id: 'tasks',    label: 'Tasks & Memoji' }
+    { id: 'tasks',    label: 'Tasks & Memoji' },
+    { id: 'roadmap',  label: 'Roadmap' },
+    { id: 'progress', label: 'Progress' }
   ];
 
   function classifyStudioCard(card){
@@ -21803,7 +21965,7 @@ function playFlipTick(force){
       });
     }
     // Make section cards inside Tabs 2-6 collapsible accordions
-    ['mtab-studio','mtab-timer','mtab-insights','mtab-tasks','mtab-memoji'].forEach(pid => {
+    ['mtab-studio','mtab-timer','mtab-insights','mtab-tasks','mtab-memoji','mtab-roadmap'].forEach(pid => {
       const pane = document.getElementById(pid);
       if(!pane) return;
       pane.querySelectorAll('.icard').forEach(card => {
@@ -21841,7 +22003,9 @@ function playFlipTick(force){
       tasks:    document.getElementById('mtab-tasks'),
       motion:   document.getElementById('mtab-motion'),
       insights: document.getElementById('mtab-insights'),
-      memoji:   document.getElementById('mtab-memoji')
+      memoji:   document.getElementById('mtab-memoji'),
+      roadmap:  document.getElementById('mtab-roadmap'),
+      progress: document.getElementById('mtab-progress')
     };
 
     // Hide all panes cleanly first
@@ -21886,6 +22050,12 @@ function playFlipTick(force){
     } else if(currentTab === 'tasks'){
       show(panes.tasks);
       show(panes.memoji);
+    } else if(currentTab === 'roadmap'){
+      show(panes.roadmap);
+      document.dispatchEvent(new CustomEvent('cp:studio-tab', { detail: 'roadmap' }));
+    } else if(currentTab === 'progress'){
+      show(panes.progress);
+      document.dispatchEvent(new CustomEvent('cp:studio-tab', { detail: 'progress' }));
     }
     window.__cpSyncStudioTitle?.();
   }
@@ -22308,7 +22478,7 @@ function playFlipTick(force){
 (function initHudVisibilityCustomizer(){
   const STORAGE_KEY = 'cadence_hud_visibility';
   const ITEMS = [
-    { key: 'brand',    cls: 'hud-hide-brand',    label: 'Top Brand',           desc: 'Memoji + Cadence Pro',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>' },
+    { key: 'brand',    cls: 'hud-hide-brand',    label: 'Top Brand',           desc: 'Memoji + Desk Ritual',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>' },
     { key: 'seg',      cls: 'hud-hide-seg',      label: 'Mode Switcher',       desc: 'Focus · Short · Long · Flow', ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2" fill="currentColor"/></svg>' },
     { key: 'cmdk',     cls: 'hud-hide-cmdk',     label: 'Command Palette',     desc: '⌘K Quick Search pill',        ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>' },
     { key: 'faces',    cls: 'hud-hide-faces',    label: 'Faces Button',        desc: '18 Clock Faces gallery',     ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>' },
@@ -25000,7 +25170,7 @@ html.hud-hide-widgets #widgetsTrigger, html.hud-hide-widgets #twToggle, html.hud
     if(isRunning){
       try {
         if('Notification' in window && Notification.permission === 'granted'){
-          new Notification('Cadence Pro — Stay Focused', { body: 'Your focus session is still running.' });
+          new Notification('Desk Ritual — Stay Focused', { body: 'Your focus session is still running.' });
         }
       } catch(_){}
     }
@@ -26705,7 +26875,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
 
   // 3. Export Backup & Smart Reset
   function exportBackup(){
-    const data = { exportedAt: new Date().toISOString(), app: 'Cadence Pro', keys: {} };
+    const data = { exportedAt: new Date().toISOString(), app: 'Desk Ritual', keys: {} };
     try {
       for(let i = 0; i < localStorage.length; i++){
         const k = localStorage.key(i);
@@ -26716,7 +26886,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'cadence-pro-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'desk-ritual-backup-' + new Date().toISOString().slice(0, 10) + '.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       st.lastBackupAt = Date.now();
@@ -27048,7 +27218,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
     { id: 'island',  title: 'Dynamic Island',        desc: 'Top-center capsule',     svg: '<rect x="13" y="4" width="22" height="6.5" rx="3.2" fill="currentColor" opacity=".82"/>' },
     { id: 'rail',    title: 'Right-Edge Rail',       desc: 'Slim vertical strip',    svg: '<rect x="40" y="6" width="5" height="18" rx="2.5" fill="currentColor" opacity=".75"/>' },
     { id: 'dock',    title: 'Bottom Mini Dock',      desc: 'macOS center dock',      svg: '<rect x="13" y="21" width="22" height="5.5" rx="2.7" fill="currentColor" opacity=".8"/>' },
-    { id: 'brand',   title: 'Brand Menu (Top-Left)', desc: 'Click Cadence Pro ⌄',    svg: '<rect x="4" y="4" width="14" height="5" rx="2" fill="currentColor" opacity=".85"/><rect x="4" y="11" width="14" height="10" rx="2" fill="currentColor" opacity=".25"/>' },
+    { id: 'brand',   title: 'Brand Menu (Top-Left)', desc: 'Click Desk Ritual ⌄',    svg: '<rect x="4" y="4" width="14" height="5" rx="2" fill="currentColor" opacity=".85"/><rect x="4" y="11" width="14" height="10" rx="2" fill="currentColor" opacity=".25"/>' },
     { id: 'zen',     title: 'Auto-Hide Hairline',    desc: 'Hover top edge bar',     svg: '<rect x="15" y="3" width="18" height="2" rx="1" fill="currentColor" opacity=".9"/><rect x="11" y="8" width="26" height="4.5" rx="2" fill="currentColor" opacity=".25"/>' },
     { id: 'corner',  title: 'Bottom-Right Pill',     desc: 'Split corner minimal',   svg: '<rect x="25" y="21" width="20" height="5" rx="2.5" fill="currentColor" opacity=".78"/>' },
     { id: 'radial',  title: 'Radial Arc Bloom',      desc: 'Curved orb menu',        svg: '<circle cx="41" cy="7" r="3" fill="currentColor"/><circle cx="32" cy="8" r="1.4" fill="currentColor" opacity=".6"/><circle cx="34" cy="15" r="1.4" fill="currentColor" opacity=".6"/><circle cx="41" cy="17" r="1.4" fill="currentColor" opacity=".6"/>' },
@@ -27232,7 +27402,7 @@ html.cp11-hidden *, html.cp11-hidden *::before, html.cp11-hidden *::after {
     // 12. Mode 12: Left Spine Rail (Editorial Vertical Glass Dock)
     const spine = document.createElement('div');
     spine.id = 'topLeftSpine';
-    spine.innerHTML = `<span class="spine-brand">CADENCE</span><span class="spine-sep"></span>${iconHtml()}`;
+    spine.innerHTML = `<span class="spine-brand">DESK RITUAL</span><span class="spine-sep"></span>${iconHtml()}`;
     document.body.appendChild(spine);
 
     // 13. Mode 13: Dual Floating Corner Orbs (Zero Bar · Twin Orbs)
@@ -31332,6 +31502,33 @@ html[data-theme-mode="light"] #cpMenuBodyWrap .snd-block.cp-uni-card {
       });
       if(wrappedSvg) return;
 
+      // Strategy C2: Shibui / split-separator containers (`25<span class="sh-sep">:</span>00`)
+      const shTime = mount.querySelector('.sh-time');
+      if(shTime){
+        const childNodes = [...shTime.childNodes];
+        const numNodes = childNodes.filter(cn => cn.nodeType === 3 && /^\s*\d{2}\s*$/.test(cn.nodeValue || ''));
+        if(numNodes.length === 2){
+          const wrapNode = (tn, slot, cls) => {
+            const sp = document.createElement('span');
+            sp.className = cls; sp.setAttribute('data-cp-dslot', slot);
+            sp.textContent = (tn.nodeValue || '').trim();
+            tn.parentNode?.replaceChild(sp, tn);
+          };
+          wrapNode(numNodes[0], 'min', 'cp-split-min');
+          wrapNode(numNodes[1], 'sec', 'cp-split-sec');
+          return;
+        }
+      }
+
+      // Strategy D2: Muji LCD 7-segment SVG (<g> groups)
+      const mujiGroups = mount.querySelectorAll('.pro-muji-bot svg > g');
+      if(mujiGroups.length >= 4){
+        for(let i = 0; i < 4; i++){
+          mujiGroups[i].setAttribute('data-cp-dslot', i < 2 ? 'min' : 'sec');
+        }
+        return;
+      }
+
       // Strategy E: Stacked / separate 2-digit elements (exactly 2 leaves with /^\d{2}$/)
       const twoDigitLeaves = [];
       mount.querySelectorAll('div, span, b, strong').forEach(el => {
@@ -33701,7 +33898,7 @@ html[data-theme="light"] .cp-qg-card{
       ov.innerHTML = `
         <div class="cp-qg-card" role="dialog" aria-label="Shortcuts & Guide">
           <div class="cp-qg-head">
-            <b>Cadence Pro · Shortcuts &amp; Guide</b>
+            <b>Desk Ritual · Shortcuts &amp; Guide</b>
             <button type="button" class="cp-qg-close" aria-label="Close">✕</button>
           </div>
           <div class="cp-qg-row"><span>Start / Pause Timer</span><span class="cp-qg-kbd">Space</span></div>
@@ -33947,7 +34144,7 @@ html[data-theme="light"] .cp-qg-card{
   });
 })();
 </script>
-<div id="cpDesktopOnly">Cadence Pro sirf desktop par chalta hai. Laptop ya PC par open karein.</div>
+<div id="cpDesktopOnly">Desk Ritual sirf desktop par chalta hai. Laptop ya PC par open karein.</div>
 <script>
 (function mountDock(){
   function go(){
@@ -34023,6 +34220,795 @@ html[data-theme="light"] .cp-qg-card{
   });
   render();
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) render(); });
+})();
+</script>
+<script id="cpRbJs">
+(function cpRoadmapHabits(){
+  'use strict';
+  const RM_KEY = 'cp_roadmap_v1';
+  const HB_KEY = 'cp_habits_v1';
+  const DAY = 86400000;
+  const STYLE_NAMES = ['Minimal Glass Pill', 'Circular Progress Arc', 'Corner HUD Card', 'Bottom Horizon Bar', 'Countdown Flip-Badge'];
+  const REST_LABEL = { sun: 'Sun', sat: 'Sat', none: 'none' };
+  const MINS_RE = /(?:^|[\s(—–\-:])(\d{1,3})\s*(?:minutes?|mins?|m)\)?\s*$/i;
+  const TEMPLATES = {
+    dsa: { name: 'DSA Prep', text: '## Arrays & Hashing\n- Two Sum 30m\n- Group Anagrams 40m\n- Top K Frequent 40m\n## Two Pointers & Sliding Window\n- Valid Palindrome 25m\n- Longest Substring Without Repeat 45m\n## Stacks & Queues\n- Valid Parentheses 30m\n- Min Stack 40m\n## Binary Search\n- Search in Rotated Array 45m\n- Koko Eating Bananas 40m\n## Trees\n- Invert Binary Tree 25m\n- Lowest Common Ancestor 40m\n## Graphs\n- Number of Islands 45m\n- Course Schedule 50m\n## Dynamic Programming\n- Climbing Stairs 25m\n- Coin Change 45m' },
+    web: { name: 'Web Dev Sprint', text: '## HTML & CSS Basics\n- Semantic layout 45m\n- Flexbox & Grid 60m\n## JavaScript Core\n- Closures & scope 60m\n- Async & promises 60m\n## DOM & Events\n- Event delegation 45m\n- Build a todo app 90m\n## Responsive Design\n- Media queries 40m\n## Deploy\n- Git & GitHub 40m\n- Deploy a static site 30m' },
+    exam: { name: 'Exam Prep Blueprint', text: '## Revision Pass 1\n- Chapter 1 summary 45m\n- Chapter 2 summary 45m\n## Practice\n- Past paper 1 90m\n- Mistake review 45m\n## Revision Pass 2\n- Weak topics 60m\n- Formula sheet 30m\n## Mock Test\n- Full mock test 120m' }
+  };
+
+  const ROADMAP_HTML = `
+    <section class="icard rb-wrap">
+      <div class="rb-head-row">
+        <div><h3>Roadmap</h3><span class="rb-sub" id="rbSub"></span></div>
+        <div class="rb-row">
+          <select class="rb-in" id="rbSwitch" data-rbset="switch" aria-label="Active roadmap"></select>
+          <button type="button" class="rb-btn" data-rb="new-rm">+ New</button>
+          <button type="button" class="rb-btn warn" data-rb="del-rm">Delete</button>
+        </div>
+      </div>
+    </section>
+    <div class="rb-kpis" id="rbKpis"></div>
+    <section class="icard rb-wrap">
+      <h3>Clock-face deadline overlay</h3>
+      <div class="rb-facebar" id="rbFaceBar"></div>
+    </section>
+    <section class="icard rb-wrap">
+      <h3>Roadmap builder</h3>
+      <textarea class="rb-in" id="rbBulk" rows="5" maxlength="20000" placeholder="## Arrays&#10;- Two Sum 30m&#10;- Group Anagrams 40m" aria-label="Bulk paste roadmap"></textarea>
+      <div class="rb-row">
+        <button type="button" class="rb-btn pri" data-rb="bulk-add">Parse &amp; add</button>
+        <span class="rb-t-meta">Templates:</span>
+        <button type="button" class="rb-btn" data-rb="tpl" data-tpl="dsa">DSA Prep</button>
+        <button type="button" class="rb-btn" data-rb="tpl" data-tpl="web">Web Dev Sprint</button>
+        <button type="button" class="rb-btn" data-rb="tpl" data-tpl="exam">Exam Prep Blueprint</button>
+      </div>
+      <div class="rb-row">
+        <input class="rb-in" id="rbPhaseIn" maxlength="120" placeholder="Phase name" aria-label="New phase name">
+        <button type="button" class="rb-btn" data-rb="add-phase">+ Add Phase</button>
+      </div>
+      <div class="rb-row">
+        <select class="rb-in" id="rbTopicPhase" aria-label="Phase for new topic"></select>
+        <input class="rb-in" id="rbTopicIn" maxlength="160" placeholder="Topic name" aria-label="New topic name">
+        <input class="rb-in" id="rbTopicMins" type="number" min="1" max="600" value="30" style="width:74px" aria-label="Minutes">
+        <button type="button" class="rb-btn" data-rb="add-topic">+ Add Topic</button>
+      </div>
+      <div class="rb-row">
+        <label class="rb-t-meta">Target deadline <input class="rb-in" type="date" id="rbDeadline" data-rbset="deadline"></label>
+        <label class="rb-t-meta">Tasks/day <input class="rb-in" type="number" min="1" max="20" id="rbPace" data-rbset="tasksPerDay" style="width:70px"></label>
+        <label class="rb-t-meta">Rest day <select class="rb-in" id="rbRest" data-rbset="restDay"><option value="sun">Sunday</option><option value="sat">Saturday</option><option value="none">None</option></select></label>
+      </div>
+      <div class="rb-wrap" id="rbPhases"></div>
+    </section>
+    <section class="icard rb-wrap" id="rbTodayCard">
+      <div class="rb-wrap" id="rbToday"></div>
+    </section>`;
+
+  const PROGRESS_HTML = `
+    <div class="rb-bento">
+      <section class="icard rb-card" id="pbHero"></section>
+      <section class="icard rb-card" id="pbRing"></section>
+      <section class="icard rb-card rb-span2" id="pbMiles"></section>
+      <section class="icard rb-card rb-span2" id="pbHeat"></section>
+      <section class="icard rb-card" id="pbHabits">
+        <span class="rb-k-lbl">Daily habits</span>
+        <div id="pbHabitList"></div>
+        <div class="rb-row"><input class="rb-in" id="pbHabitIn" maxlength="60" placeholder="Nayi habit" aria-label="New habit name"><button type="button" class="rb-btn pri" data-pb="add-habit">Add</button></div>
+      </section>
+      <section class="icard rb-card" id="pbWeek"></section>
+    </div>`;
+
+  const $ = id => document.getElementById(id);
+  const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const num = (v, d) => (v === '' || v === null || v === undefined || !Number.isFinite(Number(v))) ? d : Number(v);
+  let seq = 0;
+  const uid = p => `${p}${Date.now().toString(36)}${(seq++).toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+  const esc = v => (window.__cpSec && window.__cpSec.escHtml) ? window.__cpSec.escHtml(v) : String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const dkey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+  const isKey = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && dkey(parseKey(v)) === v;
+  const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); };
+  const dayDiff = (a, b) => Math.round((parseKey(b) - parseKey(a)) / DAY);
+  const todayK = () => dkey(new Date());
+  const pad2 = n => String(n).padStart(2, '0');
+  const fmtDay = k => parseKey(k).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+  /* ---------- storage (always re-read before write, so two tabs do not overwrite each other) ---------- */
+  const readRaw = key => {
+    try {
+      const r = localStorage.getItem(key);
+      if(!r) return {};
+      const p = (window.__cpSec && window.__cpSec.safeJsonParse) ? window.__cpSec.safeJsonParse(r, null) : JSON.parse(r);
+      return isObj(p) ? p : {};
+    } catch(_) { return {}; }
+  };
+  const writeRaw = (key, obj) => {
+    try { localStorage.setItem(key, JSON.stringify(obj)); return true; }
+    catch(_) { toast('Save nahi hua: storage full ya blocked hai'); return false; }
+  };
+  const normTopic = t => ({
+    id: typeof t.id === 'string' && t.id ? t.id.slice(0, 40) : uid('t'),
+    title: String(t.title).trim().slice(0, 160),
+    mins: clamp(Math.round(num(t.mins, 30)), 1, 600),
+    done: !!t.done,
+    doneOn: isKey(t.doneOn) ? t.doneOn : ''
+  });
+  const normPhase = p => ({
+    id: typeof p.id === 'string' && p.id ? p.id.slice(0, 40) : uid('p'),
+    title: String(p.title || 'General').trim().slice(0, 120) || 'General',
+    collapsed: !!p.collapsed,
+    topics: (Array.isArray(p.topics) ? p.topics : []).filter(t => isObj(t) && String(t.title || '').trim()).map(normTopic)
+  });
+  const normRM = r => ({
+    id: typeof r.id === 'string' && r.id ? r.id.slice(0, 40) : uid('rm'),
+    name: String(r.name || 'Roadmap').trim().slice(0, 60) || 'Roadmap',
+    deadline: isKey(r.deadline) ? r.deadline : '',
+    tasksPerDay: clamp(Math.round(num(r.tasksPerDay, 3)), 1, 20),
+    restDay: ['sun', 'sat', 'none'].includes(r.restDay) ? r.restDay : 'sun',
+    phases: (Array.isArray(r.phases) ? r.phases : []).filter(isObj).map(normPhase)
+  });
+  const newRM = name => ({ id: uid('rm'), name, deadline: '', tasksPerDay: 3, restDay: 'sun', phases: [] });
+
+  function loadRM(){
+    const raw = readRaw(RM_KEY);
+    const roadmaps = (Array.isArray(raw.roadmaps) ? raw.roadmaps : []).filter(isObj).map(normRM);
+    const RM = {
+      activeId: typeof raw.activeId === 'string' ? raw.activeId : '',
+      showOnFace: raw.showOnFace !== false,
+      faceStyle: clamp(Math.round(num(raw.faceStyle, 1)), 1, 5),
+      activeTaskTitle: typeof raw.activeTaskTitle === 'string' ? raw.activeTaskTitle.slice(0, 160) : '',
+      roadmaps
+    };
+    if(!roadmaps.some(r => r.id === RM.activeId)) RM.activeId = roadmaps.length ? roadmaps[0].id : '';
+    return RM;
+  }
+  const saveRM = RM => writeRaw(RM_KEY, { v: 1, activeId: RM.activeId, showOnFace: RM.showOnFace, faceStyle: RM.faceStyle, activeTaskTitle: RM.activeTaskTitle, roadmaps: RM.roadmaps });
+  const activeRM = RM => RM.roadmaps.find(r => r.id === RM.activeId) || null;
+
+  function loadHB(){
+    const raw = readRaw(HB_KEY);
+    const heat = {};
+    const rests = {};
+    if(isObj(raw.heat)) Object.keys(raw.heat).forEach(k => { const lv = clamp(Math.round(num(raw.heat[k], 0)), 0, 4); if(isKey(k) && lv) heat[k] = lv; });
+    if(isObj(raw.rests)) Object.keys(raw.rests).forEach(k => { if(isKey(k) && raw.rests[k]) rests[k] = true; });
+    const habits = (Array.isArray(raw.habits) ? raw.habits : []).filter(h => isObj(h) && typeof h.name === 'string' && h.name.trim()).map(h => {
+      const checks = {};
+      if(isObj(h.checks)) Object.keys(h.checks).forEach(k => { if(isKey(k) && h.checks[k]) checks[k] = true; });
+      return { id: typeof h.id === 'string' && h.id ? h.id.slice(0, 40) : uid('h'), name: h.name.trim().slice(0, 60), checks };
+    });
+    return { heat, rests, habits, restDaysLeft: clamp(Math.floor(num(raw.restDaysLeft, 2)), 0, 30) };
+  }
+  const saveHB = HB => writeRaw(HB_KEY, { v: 1, restDaysLeft: HB.restDaysLeft, heat: HB.heat, rests: HB.rests, habits: HB.habits });
+
+  /* ---------- pure helpers ---------- */
+  const flatTopics = rm => rm.phases.flatMap(p => p.topics.map(t => ({ t, p })));
+  function findTopic(RM, tid){
+    for(const rm of RM.roadmaps) for(const p of rm.phases) for(const t of p.topics) if(t.id === tid) return { rm, p, t };
+    return null;
+  }
+  const isRestDay = (day, rm) => {
+    if(!rm || rm.restDay === 'none') return false;
+    const wd = parseKey(day).getDay();
+    return rm.restDay === 'sun' ? wd === 0 : wd === 6;
+  };
+  function countActive(from, to, rm){
+    let n = 0;
+    let d = from;
+    for(let g = 0; d <= to && g < 4000; g++){ if(!isRestDay(d, rm)) n++; d = addDays(d, 1); }
+    return n;
+  }
+  function etaDay(from, needDays, rm){
+    let n = 0;
+    let d = from;
+    for(let g = 0; g < 4000; g++){
+      if(!isRestDay(d, rm)){ n++; if(n >= needDays) return d; }
+      d = addDays(d, 1);
+    }
+    return d;
+  }
+  function rmStats(rm){
+    const today = todayK();
+    const flat = flatTopics(rm);
+    const total = flat.length;
+    const done = flat.filter(x => x.t.done).length;
+    const remaining = total - done;
+    const deadline = rm.deadline;
+    const daysLeft = deadline ? dayDiff(today, deadline) : 0;
+    const activeLeft = deadline ? countActive(today, deadline, rm) : 0;
+    const needDays = Math.ceil(remaining / rm.tasksPerDay);
+    const eta = remaining ? etaDay(today, needDays, rm) : today;
+    const perDay = deadline && activeLeft > 0 && remaining ? Math.ceil(remaining / activeLeft) : 0;
+    let track;
+    if(!total) track = 'Topics add karo';
+    else if(!remaining) track = 'Complete ✓';
+    else if(!deadline) track = 'Deadline set karo';
+    else if(activeLeft === 0) track = 'Koi active day nahi bacha';
+    else if(eta <= deadline) track = `On track · ${dayDiff(eta, deadline)}d buffer`;
+    else track = `Behind · ${dayDiff(deadline, eta)}d late`;
+    return { total, done, remaining, pct: total ? Math.round(done / total * 100) : 0, pace: rm.tasksPerDay, deadline, daysLeft, activeLeft, needDays, eta, perDay, track };
+  }
+  function todayPlan(rm){
+    const today = todayK();
+    const flat = flatTopics(rm);
+    const doneToday = flat.filter(x => x.t.done && x.t.doneOn === today);
+    if(isRestDay(today, rm)) return { rest: true, items: doneToday };
+    const open = flat.filter(x => !x.t.done).slice(0, Math.max(0, rm.tasksPerDay - doneToday.length));
+    return { rest: false, items: doneToday.concat(open) };
+  }
+  function activityOn(day, RM, HB){
+    let n = 0;
+    RM.roadmaps.forEach(rm => rm.phases.forEach(p => p.topics.forEach(t => { if(t.done && t.doneOn === day) n++; })));
+    HB.habits.forEach(h => { if(h.checks[day]) n++; });
+    return n;
+  }
+  function setHeat(day, RM, HB){
+    const lv = Math.min(4, activityOn(day, RM, HB));
+    if(lv) HB.heat[day] = lv; else delete HB.heat[day];
+  }
+  function streakInfo(HB, rm){
+    const today = todayK();
+    const act = d => (HB.heat[d] || 0) > 0;
+    const rest = d => !!HB.rests[d] || isRestDay(d, rm);
+    let cur = 0;
+    let d = (act(today) || rest(today)) ? today : addDays(today, -1);
+    for(let g = 0; g < 5000; g++){
+      if(act(d)) cur++;
+      else if(!rest(d)) break;
+      d = addDays(d, -1);
+    }
+    let best = cur;
+    const keys = [...new Set([...Object.keys(HB.heat), ...Object.keys(HB.rests)])].sort();
+    if(keys.length){
+      let run = 0;
+      let x = keys[0];
+      for(let g = 0; x <= today && g < 5000; g++){
+        if(act(x)){ run++; if(run > best) best = run; }
+        else if(!rest(x)) run = 0;
+        x = addDays(x, 1);
+      }
+    }
+    return { cur, best };
+  }
+  function monthRate(HB, rm){
+    const now = new Date();
+    let den = 0;
+    let kept = 0;
+    for(let day = 1; day <= now.getDate(); day++){
+      const k = dkey(new Date(now.getFullYear(), now.getMonth(), day));
+      if(isRestDay(k, rm)) continue;
+      den++;
+      if((HB.heat[k] || 0) > 0) kept++;
+    }
+    return den ? Math.round(kept / den * 100) : 0;
+  }
+  function countdown(deadline){
+    const end = parseKey(deadline);
+    end.setHours(23, 59, 59, 999);
+    const ms = Math.max(0, end - Date.now());
+    return { d: Math.floor(ms / DAY), h: Math.floor((ms % DAY) / 3600000) };
+  }
+  function phaseInfo(rm){
+    const phases = rm.phases.map(p => {
+      const done = p.topics.filter(t => t.done).length;
+      return { n: p.topics.length, pct: p.topics.length ? Math.round(done / p.topics.length * 100) : 0 };
+    });
+    const cur = rm.phases.find(p => p.topics.some(t => !t.done)) || rm.phases[rm.phases.length - 1];
+    return { phases, curTitle: cur ? cur.title : 'Roadmap' };
+  }
+  function parseBulk(text){
+    const phases = [];
+    let cur = null;
+    let n = 0;
+    for(const raw of String(text || '').split(/\r?\n/)){
+      if(n >= 400) break;
+      const line = raw.trim();
+      if(!line) continue;
+      const h = line.match(/^#{1,3}\s+(.+)$/);
+      if(h){ cur = { title: h[1].trim().slice(0, 120), topics: [] }; phases.push(cur); continue; }
+      const b = line.match(/^[-*]\s+(.+)$/);
+      if(!b) continue;
+      let body = b[1].trim();
+      let mins = 30;
+      const m = body.match(MINS_RE);
+      if(m){ mins = Number(m[1]) || 30; body = body.slice(0, m.index); }
+      body = body.replace(/[\s\-–—:|,]+$/, '').trim();
+      if(!body) continue;
+      if(!cur){ cur = { title: 'General', topics: [] }; phases.push(cur); }
+      cur.topics.push({ title: body.slice(0, 160), mins: clamp(mins, 1, 600) });
+      n++;
+    }
+    return phases.filter(p => p.topics.length);
+  }
+  const countTopics = parsed => parsed.reduce((s, p) => s + p.topics.length, 0);
+  function mergePhases(rm, parsed){
+    for(const pp of parsed){
+      let ph = rm.phases.find(p => p.title.toLowerCase() === pp.title.toLowerCase());
+      if(!ph){ ph = { id: uid('p'), title: pp.title, collapsed: false, topics: [] }; rm.phases.push(ph); }
+      for(const t of pp.topics) ph.topics.push({ id: uid('t'), title: t.title, mins: t.mins, done: false, doneOn: '' });
+    }
+  }
+
+  /* ---------- rendering ---------- */
+  function renderKpis(rm){
+    const s = rmStats(rm);
+    const dl = !s.deadline ? '—<small> no deadline</small>' : s.daysLeft >= 0 ? `${s.daysLeft}<small> days left</small>` : 'Passed';
+    const tagCls = /^(On track|Complete)/.test(s.track) ? 'ok' : /^Behind/.test(s.track) ? 'bad' : '';
+    const eta = s.remaining && s.deadline ? `${s.needDays} active days needed · ETA ${fmtDay(s.eta)}` : s.remaining ? `${s.needDays} active days needed` : 'Sab topics done';
+    $('rbKpis').innerHTML = `
+      <div class="icard rb-kpi"><span class="rb-k-lbl">Overall progress</span><b class="rb-k-big">${s.pct}%</b><span class="rb-k-sub">${s.done} / ${s.total} topics done</span><div class="rb-bar"><i style="width:${s.pct}%"></i></div></div>
+      <div class="icard rb-kpi"><span class="rb-k-lbl">Deadline &amp; ETA</span><b class="rb-k-big">${dl}</b><span class="rb-k-sub">${eta}</span><span class="rb-k-tag ${tagCls}">${esc(s.track)}</span></div>
+      <div class="icard rb-kpi"><span class="rb-k-lbl">Daily pace</span><b class="rb-k-big">${s.pace}<small>/day</small></b><span class="rb-k-sub">Rest: ${REST_LABEL[rm.restDay]}${s.perDay ? ` · need ${s.perDay}/day to finish` : ''}</span></div>`;
+  }
+  function renderFaceBar(RM, rm){
+    const s = rm && rm.deadline ? rmStats(rm) : null;
+    const live = s ? `${s.pct}% · ${s.daysLeft >= 0 ? `${s.daysLeft}d left` : 'passed'}` : 'Deadline set karo, tab live preview dikhega';
+    $('rbFaceBar').innerHTML = `
+      <div class="rb-head-row">
+        <button type="button" class="rb-switch" role="switch" aria-checked="${RM.showOnFace}" data-rb="show-face"><b></b>Show on timer face</button>
+        <button type="button" class="rb-btn" data-rb="jump-timer">Timer face par dekho ↗</button>
+      </div>
+      <div class="rb-styles">${STYLE_NAMES.map((n, i) => `<button type="button" class="rb-style${RM.faceStyle === i + 1 ? ' on' : ''}" data-rb="style" data-style="${i + 1}">${i + 1}. ${n}</button>`).join('')}</div>
+      <div class="rb-mini"><span>Live preview:</span><b>${esc(STYLE_NAMES[RM.faceStyle - 1])}</b><span>${esc(live)}</span></div>`;
+  }
+  function renderPhases(rm){
+    $('rbPhases').innerHTML = rm.phases.length ? rm.phases.map(p => {
+      const done = p.topics.filter(t => t.done).length;
+      const rows = p.topics.map(t => `
+        <div class="rb-topic${t.done ? ' done' : ''}">
+          <button type="button" class="rb-chk${t.done ? ' on' : ''}" data-rb="toggle-topic" data-rbt="${esc(t.id)}" aria-label="${t.done ? 'Mark not done' : 'Mark done'}">${t.done ? '✓' : ''}</button>
+          <span class="rb-t-title">${esc(t.title)}</span>
+          <span class="rb-t-meta">${t.mins}m</span>
+          <button type="button" class="rb-btn ico" data-rb="del-topic" data-rbt="${esc(t.id)}" aria-label="Delete topic">×</button>
+        </div>`).join('');
+      return `
+        <div class="rb-phase">
+          <div class="rb-ph-head">
+            <button type="button" class="rb-ph-title" data-rb="toggle-phase" data-pid="${esc(p.id)}" aria-expanded="${!p.collapsed}">${p.collapsed ? '▸' : '▾'} ${esc(p.title)} <span class="rb-t-meta">${done}/${p.topics.length}</span></button>
+            <button type="button" class="rb-btn ico" data-rb="del-phase" data-pid="${esc(p.id)}" title="Phase delete (do baar click)" aria-label="Delete phase">×</button>
+          </div>
+          ${p.collapsed ? '' : (rows || '<div class="rb-empty">Is phase mein topic nahi</div>')}
+        </div>`;
+    }).join('') : '<div class="rb-empty">Abhi phases nahi hain. Template chuno ya upar se add karo.</div>';
+  }
+  function renderToday(rm, focusTitle){
+    const plan = todayPlan(rm);
+    const doneN = plan.items.filter(x => x.t.done).length;
+    const rows = plan.items.map(({ t, p }) => `
+      <div class="rb-topic${t.done ? ' done' : ''}">
+        <button type="button" class="rb-chk${t.done ? ' on' : ''}" data-rb="toggle-topic" data-rbt="${esc(t.id)}" aria-label="${t.done ? 'Mark not done' : 'Mark done'}">${t.done ? '✓' : ''}</button>
+        <span class="rb-t-title">${esc(t.title)}</span>
+        <span class="rb-t-meta">${esc(p.title)} · ${t.mins}m</span>
+        <button type="button" class="rb-btn ico" data-rb="focus" data-rbt="${esc(t.id)}" title="Is topic ko Focus timer par start karo">▶</button>
+      </div>`).join('');
+    const msg = plan.rest ? '<div class="rb-empty">Aaj rest day hai, isliye auto-pull band hai. Manual tick kar sakte ho.</div>' : (plan.items.length ? '' : '<div class="rb-empty">Sab topics done hain ya koi topic nahi.</div>');
+    $('rbToday').innerHTML = `
+      <div class="rb-head-row"><h3>Today's auto to-do</h3><span class="rb-t-meta">${doneN} / ${rm.tasksPerDay} aaj ke</span>${focusTitle ? `<span class="rb-t-meta rb-ellip">Focus: ${esc(focusTitle)}</span>` : ''}</div>
+      ${msg}${rows}
+      <div class="rb-row" style="justify-content:flex-end"><button type="button" class="rb-btn" data-rb="rebalance" title="Bache hue din ke hisaab se pace ek step adjust karo">Rebalance Missed Days</button></div>`;
+  }
+  function syncPhaseSelect(rm){
+    const sel = $('rbTopicPhase');
+    const prev = sel.value;
+    sel.innerHTML = rm && rm.phases.length ? rm.phases.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('') : '<option value="">Pehle phase add karo</option>';
+    if(rm && rm.phases.some(p => p.id === prev)) sel.value = prev;
+  }
+  function syncSettings(rm){
+    $('rbDeadline').value = rm ? rm.deadline : '';
+    $('rbPace').value = rm ? rm.tasksPerDay : 3;
+    $('rbRest').value = rm ? rm.restDay : 'sun';
+  }
+  function renderRoadmap(withSettings){
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    $('rbSwitch').innerHTML = RM.roadmaps.length ? RM.roadmaps.map(r => `<option value="${esc(r.id)}"${r.id === RM.activeId ? ' selected' : ''}>${esc(r.name)}</option>`).join('') : '<option value="">Koi roadmap nahi</option>';
+    renderFaceBar(RM, rm);
+    syncPhaseSelect(rm);
+    if(withSettings) syncSettings(rm);
+    if(!rm){
+      $('rbSub').textContent = 'Template chuno, bulk paste karo ya manual add karo';
+      $('rbKpis').innerHTML = '';
+      $('rbPhases').innerHTML = '<div class="rb-empty">Abhi koi roadmap nahi hai.</div>';
+      $('rbToday').innerHTML = '<div class="rb-empty">Roadmap banao to aaj ke tasks yahan aayenge.</div>';
+      return;
+    }
+    const s = rmStats(rm);
+    $('rbSub').textContent = `${rm.phases.length} phases · ${s.total} topics · ${s.remaining} baaki`;
+    renderKpis(rm);
+    renderPhases(rm);
+    renderToday(rm, RM.activeTaskTitle);
+  }
+  function renderProgress(){
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    const HB = loadHB();
+    const today = todayK();
+    const st = streakInfo(HB, rm);
+    const canRest = HB.restDaysLeft > 0 && !HB.rests[today] && !(HB.heat[today] > 0) && !isRestDay(today, rm);
+    $('pbHero').innerHTML = `
+      <span class="rb-k-lbl">Day streak</span>
+      <div class="rb-hero-num">${st.cur}<small> din</small></div>
+      <div class="rb-hero-row"><span>Best: <b>${st.best}</b></span><span>Rest days left: <b>${HB.restDaysLeft}</b></span></div>
+      <button type="button" class="rb-btn" data-pb="use-rest" ${canRest ? '' : 'disabled'}>Aaj rest day use karo</button>`;
+    const rate = monthRate(HB, rm);
+    const C = 2 * Math.PI * 54;
+    $('pbRing').innerHTML = `
+      <span class="rb-k-lbl">Monthly consistency</span>
+      <div class="rb-ring"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54" style="stroke-dasharray:${C.toFixed(2)};stroke-dashoffset:${(C * (1 - rate / 100)).toFixed(2)}"/></svg><div class="rb-ring-txt"><b>${rate}%</b><span>active days</span></div></div>`;
+    const MILES = [[7, '7D Spark', '✦'], [21, '21D Habit', '◆'], [30, '30D Hero', '★']];
+    $('pbMiles').innerHTML = `<span class="rb-k-lbl">Collectible milestones · best streak</span><div class="rb-miles">${MILES.map(([n, l, ic]) => `<div class="rb-mile${st.best >= n ? ' on' : ''}"><b>${ic} ${l}</b>${st.best >= n ? 'Unlocked' : `${st.best} / ${n} din`}</div>`).join('')}</div>`;
+    const start = addDays(today, -83);
+    let tiles = '';
+    for(let c = 0; c < 12; c++) for(let r = 0; r < 7; r++){
+      const k = addDays(start, c * 7 + r);
+      const lv = HB.heat[k] || 0;
+      tiles += `<button type="button" class="rb-tile lv${lv}${HB.rests[k] ? ' rst' : ''}${k === today ? ' today' : ''}" data-pb="heat" data-day="${k}" title="${k} · level ${lv}" aria-label="${k} level ${lv}"></button>`;
+    }
+    $('pbHeat').innerHTML = `<div class="rb-head-row"><span class="rb-k-lbl">12-week momentum</span><span class="rb-t-meta">click = level badlo (0–4)</span></div><div class="rb-heat">${tiles}</div>`;
+    $('pbHabitList').innerHTML = HB.habits.length ? HB.habits.map(h => {
+      const on = !!h.checks[today];
+      let dots = '';
+      for(let i = 13; i >= 0; i--){ const k = addDays(today, -i); dots += `<i class="${h.checks[k] ? 'on' : ''}" title="${k}"></i>`; }
+      return `<div class="rb-habit"><button type="button" class="rb-sq${on ? ' on' : ''}" data-pb="check-habit" data-hid="${esc(h.id)}" aria-label="Aaj ka check">${on ? '✓' : ''}</button><span class="rb-t-title">${esc(h.name)}</span><div class="rb-dots">${dots}</div><button type="button" class="rb-btn ico" data-pb="del-habit" data-hid="${esc(h.id)}" aria-label="Delete habit">×</button></div>`;
+    }).join('') : '<div class="rb-empty">Abhi koi habit nahi. Neeche se add karo.</div>';
+    const LET = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    let bars = '';
+    for(let i = 6; i >= 0; i--){
+      const k = addDays(today, -i);
+      const lv = HB.heat[k] || 0;
+      bars += `<div class="rb-wk-col"><span class="rb-t-meta">${lv}</span><div class="rb-wk-bar" style="height:${lv ? lv * 22 : 4}px"></div><span class="rb-wk-lbl">${LET[parseKey(k).getDay()]}</span></div>`;
+    }
+    $('pbWeek').innerHTML = `<span class="rb-k-lbl">Weekly momentum · last 7 days</span><div class="rb-week">${bars}</div>`;
+  }
+  function renderOverlay(){
+    const layer = $('cpDlLayer');
+    if(!layer) return;
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    if(!RM.showOnFace || !rm || !rm.deadline){ layer.hidden = true; layer.innerHTML = ''; return; }
+    const s = rmStats(rm);
+    const ph = phaseInfo(rm);
+    const cd = countdown(rm.deadline);
+    const dl = Math.max(0, s.daysLeft);
+    const style = RM.faceStyle;
+    let html = '';
+    if(style === 1){
+      html = `<div class="rb-dl-pill"><span><b>${s.pct}%</b> · ${dl}d left</span><button type="button" class="rb-dl-x" data-rb="hide-face" aria-label="Hide deadline overlay">×</button><span class="rb-dl-track"><i style="width:${s.pct}%"></i></span></div>`;
+    } else if(style === 2){
+      const fm = $('faceMount');
+      const fr = fm ? fm.getBoundingClientRect() : null;
+      const lr = layer.getBoundingClientRect();
+      const hasFace = !!fr && fr.width > 0;
+      const fw = hasFace ? fr.width : 420;
+      const fh = hasFace ? fr.height : 220;
+      const cx = hasFace ? fr.left - lr.left + fr.width / 2 : lr.width / 2;
+      const cy = hasFace ? fr.top - lr.top + fr.height / 2 : lr.height / 2;
+      const W = Math.round(fw + 72), H = Math.round(fh + 72);
+      const rx = W / 2 - 4, ry = H / 2 - 4;
+      html = `<div class="rb-dl-ring" style="left:${Math.round(cx - W / 2)}px;top:${Math.round(cy - H / 2)}px;width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><ellipse class="trk" cx="${W / 2}" cy="${H / 2}" rx="${rx}" ry="${ry}"/><ellipse class="fg" cx="${W / 2}" cy="${H / 2}" rx="${rx}" ry="${ry}" pathLength="100" transform="rotate(-90 ${W / 2} ${H / 2})" style="stroke-dasharray:100;stroke-dashoffset:${100 - s.pct}"/></svg><span class="rb-dl-badge" style="top:-14px;bottom:auto">${dl}d · ${s.pct}%</span></div>`;
+    } else if(style === 3){
+      html = `<div class="rb-dl-hud"><span class="rb-hud-k">Deadline</span><b class="rb-hud-v">${dl}<small> din</small></b><span class="rb-hud-ph">${esc(ph.curTitle)}</span><div class="rb-seg">${ph.phases.map(p => `<i style="flex:${Math.max(1, p.n)}"><u style="width:${p.pct}%"></u></i>`).join('')}</div></div>`;
+    } else if(style === 4){
+      html = `<div class="rb-dl-horizon"><i class="rb-hz-fill" style="width:${s.pct}%"></i><div class="rb-hz-txt"><span>${esc(ph.curTitle)}</span><span>${s.pct}% · ${dl}d left</span></div></div>`;
+    } else {
+      const key = `${cd.d}:${cd.h}`;
+      const flip = !!layer.dataset.cd && layer.dataset.cd !== key;
+      layer.dataset.cd = key;
+      const cls = flip ? ' flip' : '';
+      html = `<div class="rb-dl-flip"><div class="rb-flip"><span class="rb-flip-tile${cls}">${pad2(cd.d)}</span><small>days</small></div><b>:</b><div class="rb-flip"><span class="rb-flip-tile${cls}">${pad2(cd.h)}</span><small>hrs</small></div></div>`;
+    }
+    layer.className = `rb-dl-s${style}`;
+    layer.hidden = false;
+    layer.innerHTML = html;
+  }
+  function renderAll(withSettings){ renderRoadmap(withSettings); renderProgress(); renderOverlay(); }
+
+  /* ---------- actions ---------- */
+  const armed = (el, fn) => {
+    if(el.dataset.armed === '1'){ fn(); return; }
+    const label = el.textContent;
+    el.dataset.armed = '1';
+    el.textContent = 'Sure?';
+    el.classList.add('warn');
+    setTimeout(() => { el.dataset.armed = ''; el.textContent = label; el.classList.remove('warn'); }, 3000);
+  };
+  function toggleFace(force){
+    const RM = loadRM();
+    RM.showOnFace = typeof force === 'boolean' ? force : !RM.showOnFace;
+    if(saveRM(RM)) renderAll(false);
+  }
+  function setStyle(n){
+    const RM = loadRM();
+    RM.faceStyle = clamp(Math.round(num(n, 1)), 1, 5);
+    if(saveRM(RM)) renderAll(false);
+  }
+  function setSetting(k, v){
+    const RM = loadRM();
+    if(k === 'switch'){
+      if(!RM.roadmaps.some(r => r.id === v)) return;
+      RM.activeId = v;
+    } else {
+      const rm = activeRM(RM);
+      if(!rm) return;
+      if(k === 'deadline') rm.deadline = isKey(v) ? v : '';
+      else if(k === 'tasksPerDay') rm.tasksPerDay = clamp(Math.round(num(v, rm.tasksPerDay)), 1, 20);
+      else if(k === 'restDay' && ['sun', 'sat', 'none'].includes(v)) rm.restDay = v;
+    }
+    if(saveRM(RM)) renderAll(true);
+  }
+  function newRoadmap(){
+    const RM = loadRM();
+    const rm = newRM(`Roadmap ${RM.roadmaps.length + 1}`);
+    RM.roadmaps.push(rm);
+    RM.activeId = rm.id;
+    if(saveRM(RM)){ renderAll(true); toast('Naya roadmap bana'); }
+  }
+  function deleteRoadmap(){
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    if(!rm) return;
+    const HB = loadHB();
+    const days = [];
+    rm.phases.forEach(p => p.topics.forEach(t => { if(t.done && t.doneOn) days.push(t.doneOn); }));
+    RM.roadmaps = RM.roadmaps.filter(r => r.id !== rm.id);
+    RM.activeId = RM.roadmaps.length ? RM.roadmaps[0].id : '';
+    days.forEach(d => setHeat(d, RM, HB));
+    if(saveRM(RM)){ saveHB(HB); renderAll(true); toast(`"${rm.name}" delete hua`); }
+  }
+  function loadTemplate(key){
+    if(!Object.prototype.hasOwnProperty.call(TEMPLATES, key)) return;
+    const tpl = TEMPLATES[key];
+    const RM = loadRM();
+    const rm = newRM(tpl.name);
+    const parsed = parseBulk(tpl.text);
+    mergePhases(rm, parsed);
+    RM.roadmaps.push(rm);
+    RM.activeId = rm.id;
+    if(saveRM(RM)){ renderAll(true); toast(`${tpl.name} load hua: ${countTopics(parsed)} topics`); }
+  }
+  function bulkAdd(){
+    const ta = $('rbBulk');
+    const parsed = parseBulk(ta.value);
+    const n = countTopics(parsed);
+    if(!n) return toast('Koi "- Topic 45m" line nahi mili');
+    const RM = loadRM();
+    let rm = activeRM(RM);
+    if(!rm){ rm = newRM(`Roadmap ${RM.roadmaps.length + 1}`); RM.roadmaps.push(rm); RM.activeId = rm.id; }
+    mergePhases(rm, parsed);
+    if(saveRM(RM)){ ta.value = ''; renderAll(true); toast(`${n} topics add hue`); }
+  }
+  function addPhase(){
+    const inp = $('rbPhaseIn');
+    const title = (inp.value || '').trim().slice(0, 120);
+    if(!title) return toast('Phase ka naam likho');
+    const RM = loadRM();
+    let rm = activeRM(RM);
+    if(!rm){ rm = newRM(`Roadmap ${RM.roadmaps.length + 1}`); RM.roadmaps.push(rm); RM.activeId = rm.id; }
+    rm.phases.push({ id: uid('p'), title, collapsed: false, topics: [] });
+    if(saveRM(RM)){ inp.value = ''; renderAll(true); }
+  }
+  function addTopic(){
+    const titleIn = $('rbTopicIn');
+    const minsIn = $('rbTopicMins');
+    const title = (titleIn.value || '').trim().slice(0, 160);
+    if(!title) return toast('Topic ka naam likho');
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    const ph = rm && rm.phases.find(p => p.id === $('rbTopicPhase').value);
+    if(!ph) return toast('Pehle phase add karo');
+    ph.topics.push({ id: uid('t'), title, mins: clamp(Math.round(num(minsIn.value, 30)), 1, 600), done: false, doneOn: '' });
+    if(saveRM(RM)){ titleIn.value = ''; renderAll(true); }
+  }
+  function togglePhase(pid){
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    const ph = rm && rm.phases.find(p => p.id === pid);
+    if(!ph) return;
+    ph.collapsed = !ph.collapsed;
+    if(saveRM(RM)) renderRoadmap(false);
+  }
+  function deletePhase(pid){
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    const ph = rm && rm.phases.find(p => p.id === pid);
+    if(!ph) return;
+    const HB = loadHB();
+    const days = ph.topics.filter(t => t.done && t.doneOn).map(t => t.doneOn);
+    rm.phases = rm.phases.filter(p => p.id !== pid);
+    days.forEach(d => setHeat(d, RM, HB));
+    if(saveRM(RM)){ saveHB(HB); renderAll(true); toast(`"${ph.title}" delete hua`); }
+  }
+  function deleteTopic(tid){
+    const RM = loadRM();
+    const found = findTopic(RM, tid);
+    if(!found) return;
+    const HB = loadHB();
+    const { p, t } = found;
+    p.topics = p.topics.filter(x => x.id !== tid);
+    if(t.done && t.doneOn) setHeat(t.doneOn, RM, HB);
+    if(saveRM(RM)){ saveHB(HB); renderAll(true); }
+  }
+  function toggleTopic(tid){
+    const RM = loadRM();
+    const found = findTopic(RM, tid);
+    if(!found) return;
+    const HB = loadHB();
+    const { t } = found;
+    const prev = t.doneOn;
+    if(t.done){ t.done = false; t.doneOn = ''; }
+    else { t.done = true; t.doneOn = todayK(); }
+    if(prev) setHeat(prev, RM, HB);
+    if(t.doneOn) setHeat(t.doneOn, RM, HB);
+    saveRM(RM);
+    saveHB(HB);
+    renderAll(false);
+  }
+  function startFocus(tid){
+    const RM = loadRM();
+    const found = findTopic(RM, tid);
+    if(!found) return;
+    const { rm, t } = found;
+    if(!Array.isArray(ST.tasks)) ST.tasks = [];
+    if(!Array.isArray(ST.tasks)) ST.tasks = [];
+    let task = ST.tasks.find(x => !x.done && x.rbId === t.id);
+    if(!task){
+      task = { id: uid('rb'), rbId: t.id, title: t.title, sub: 'Roadmap', prio: 'med', est: Math.max(1, Math.round(t.mins / 25)), tag: rm.name, icon: '', note: '', doneMins: 0, done: false };
+      ST.tasks.unshift(task);
+    }
+    ST.activeId = task.id;
+    ST.dur.focus = clamp(t.mins, 1, 120);
+    RM.activeTaskTitle = t.title;
+    saveRM(RM);
+    setMode('focus');
+    renderTasks();
+    if(!running) toggle();
+    closeModal();
+  }
+  function rebalance(){
+    const RM = loadRM();
+    const rm = activeRM(RM);
+    if(!rm) return;
+    if(!rm.deadline) return toast('Pehle target deadline set karo');
+    const s = rmStats(rm);
+    if(!s.remaining) return toast('Sab topics done hain, rebalance ki zaroorat nahi');
+    if(!s.activeLeft) return toast('Deadline tak koi active day nahi bacha');
+    const old = rm.tasksPerDay;
+    const step = clamp(Math.ceil(s.remaining / s.activeLeft) - old, -1, 1);
+    if(!step) return toast(`Pace already sahi hai (${old}/day)`);
+    rm.tasksPerDay = clamp(old + step, 1, 20);
+    if(saveRM(RM)){ renderAll(true); toast(`Pace ${old} → ${rm.tasksPerDay}/day`); }
+  }
+  function addHabit(){
+    const inp = $('pbHabitIn');
+    const name = (inp.value || '').trim().slice(0, 60);
+    if(!name) return toast('Habit ka naam likho');
+    const HB = loadHB();
+    if(HB.habits.some(h => h.name.toLowerCase() === name.toLowerCase())) return toast('Ye habit pehle se hai');
+    HB.habits.push({ id: uid('h'), name, checks: {} });
+    if(saveHB(HB)){ inp.value = ''; renderProgress(); }
+  }
+  function checkHabit(hid){
+    const HB = loadHB();
+    const h = HB.habits.find(x => x.id === hid);
+    if(!h) return;
+    const today = todayK();
+    if(h.checks[today]) delete h.checks[today]; else h.checks[today] = true;
+    setHeat(today, loadRM(), HB);
+    if(saveHB(HB)) renderProgress();
+  }
+  function deleteHabit(hid){
+    const HB = loadHB();
+    const h = HB.habits.find(x => x.id === hid);
+    if(!h) return;
+    const RM = loadRM();
+    HB.habits = HB.habits.filter(x => x.id !== hid);
+    Object.keys(h.checks).forEach(d => setHeat(d, RM, HB));
+    if(saveHB(HB)) renderProgress();
+  }
+  function cycleHeat(day){
+    const HB = loadHB();
+    const lv = ((HB.heat[day] || 0) + 1) % 5;
+    if(lv) HB.heat[day] = lv; else delete HB.heat[day];
+    if(saveHB(HB)) renderProgress();
+  }
+  function useRest(){
+    const HB = loadHB();
+    const today = todayK();
+    if(isRestDay(today, activeRM(loadRM()))) return toast('Aaj scheduled rest day hai');
+    if(HB.rests[today]) return toast('Aaj rest day already set hai');
+    if(HB.heat[today] > 0) return toast('Aaj activity ho chuki hai, rest ki zaroorat nahi');
+    if(HB.restDaysLeft <= 0) return toast('Rest days khatam');
+    HB.rests[today] = true;
+    HB.restDaysLeft -= 1;
+    if(saveHB(HB)){ renderProgress(); toast(`Rest day set. Bache: ${HB.restDaysLeft}`); }
+  }
+  function actRB(a, el){
+    switch(a){
+      case 'show-face': return toggleFace();
+      case 'hide-face': return toggleFace(false);
+      case 'style': return setStyle(Number(el.dataset.style));
+      case 'jump-timer': return closeModal();
+      case 'tpl': return loadTemplate(el.dataset.tpl);
+      case 'bulk-add': return bulkAdd();
+      case 'add-phase': return addPhase();
+      case 'add-topic': return addTopic();
+      case 'toggle-phase': return togglePhase(el.dataset.pid);
+      case 'del-phase': return armed(el, () => deletePhase(el.dataset.pid));
+      case 'del-topic': return deleteTopic(el.dataset.rbt);
+      case 'toggle-topic': return toggleTopic(el.dataset.rbt);
+      case 'focus': return startFocus(el.dataset.rbt);
+      case 'rebalance': return rebalance();
+      case 'new-rm': return newRoadmap();
+      case 'del-rm': return armed(el, deleteRoadmap);
+    }
+  }
+  function actPB(a, el){
+    switch(a){
+      case 'use-rest': return useRest();
+      case 'heat': return cycleHeat(el.dataset.day);
+      case 'check-habit': return checkHabit(el.dataset.hid);
+      case 'del-habit': return armed(el, () => deleteHabit(el.dataset.hid));
+      case 'add-habit': return addHabit();
+    }
+  }
+
+  /* ---------- wiring ---------- */
+  function buildPanes(){
+    const ins = $('mtab-insights');
+    if(!ins || $('mtab-roadmap')) return;
+    const rb = document.createElement('div');
+    rb.className = 'm-body s6t-hidden';
+    rb.id = 'mtab-roadmap';
+    rb.innerHTML = ROADMAP_HTML;
+    const pg = document.createElement('div');
+    pg.className = 'm-body s6t-hidden';
+    pg.id = 'mtab-progress';
+    pg.innerHTML = PROGRESS_HTML;
+    const parent = ins.parentElement;
+    parent.insertBefore(rb, ins.nextSibling);
+    parent.insertBefore(pg, rb.nextSibling);
+  }
+  function buildOverlay(){
+    const stage = document.querySelector('main.timer-stage') || document.querySelector('.timer-stage');
+    if(!stage || $('cpDlLayer')) return;
+    const layer = document.createElement('div');
+    layer.id = 'cpDlLayer';
+    layer.hidden = true;
+    stage.appendChild(layer);
+  }
+  function wire(){
+    const rbPane = $('mtab-roadmap');
+    const pgPane = $('mtab-progress');
+    rbPane.addEventListener('click', e => { const el = e.target.closest('[data-rb]'); if(el) actRB(el.dataset.rb, el); });
+    rbPane.addEventListener('change', e => { const el = e.target.closest('[data-rbset]'); if(el) setSetting(el.dataset.rbset, el.value); });
+    pgPane.addEventListener('click', e => { const el = e.target.closest('[data-pb]'); if(el) actPB(el.dataset.pb, el); });
+    $('cpDlLayer').addEventListener('click', e => { const el = e.target.closest('[data-rb]'); if(el) actRB(el.dataset.rb, el); });
+    document.addEventListener('keydown', e => {
+      if(e.key !== 'Enter') return;
+      if(e.target.id === 'rbPhaseIn') addPhase();
+      else if(e.target.id === 'rbTopicIn') addTopic();
+      else if(e.target.id === 'pbHabitIn') addHabit();
+    });
+    document.addEventListener('cp:studio-tab', e => {
+      if(e.detail === 'roadmap') renderRoadmap(true);
+      else if(e.detail === 'progress') renderProgress();
+    });
+    window.addEventListener('storage', e => { if(e.key === RM_KEY || e.key === HB_KEY) renderAll(false); });
+    window.addEventListener('resize', renderOverlay);
+    let day = todayK();
+    setInterval(() => {
+      renderOverlay();
+      if(todayK() !== day){ day = todayK(); renderAll(false); }
+    }, 30000);
+  }
+  function init(){
+    buildPanes();
+    buildOverlay();
+    if(!$('mtab-roadmap') || !$('mtab-progress')) return;
+    wire();
+    renderAll(true);
+  }
+  init();
 })();
 </script>
 </body>
